@@ -1,0 +1,33 @@
+{
+  "n": 220000,
+  "stride": 7,
+  "word": "GALFOLD",
+  "wordStyle": "Custom Blackletter Textura-Fraktur",
+  "galaxyInspiration": "Cartwheel Galaxy (PGC 2248, artistic interpretation)",
+  "phi_deg": 45,
+  "incl_deg": 38,
+  "u_axis": [
+    0.707107,
+    0,
+    0.707107
+  ],
+  "angles_deg": {
+    "galfold": 0,
+    "intermediate": 45,
+    "cartwheel": 90
+  },
+  "bbox": {
+    "x": [
+      -15.314641004635464,
+      14.934824000038336
+    ],
+    "y": [
+      -7.500146344993809,
+      9.154172738871907
+    ],
+    "z": [
+      -2.6759044569730617,
+      2.5969434217669365
+    ]
+  }
+}
