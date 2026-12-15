@@ -3,30 +3,48 @@ import { Check, Copy, ArrowUpRight } from "lucide-react";
 import { INQUIRY_TRACKS } from "../data/galfold";
 import { GalfoldMark } from "./Wordmark";
 
+const CONTACT_EMAIL = (import.meta.env.VITE_GALFOLD_CONTACT_EMAIL || "").trim();
+const RESEARCH_REPO = "https://github.com/mtabedi1390-design/GALFOLD";
+const WEBSITE_REPO = "https://github.com/mtabedi1390-design/GALFOLD-Web";
+
 export function ColloquiumSection() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [affiliation, setAffiliation] = useState("");
   const [track, setTrack] = useState<string>(INQUIRY_TRACKS[0]);
   const [message, setMessage] = useState("");
-  const [status, setStatus] = useState<"idle" | "error" | "drafted">("idle");
+  const [status, setStatus] = useState<"idle" | "error" | "drafted" | "opened">("idle");
   const [copied, setCopied] = useState(false);
 
   const buildDraft = () =>
     [
-      `Subject: GALFOLD Inquiry — ${track}`,
-      `From: ${name.trim()}${affiliation.trim() ? ` (${affiliation.trim()})` : ""} <${email.trim()}>`,
-      `Topic: ${track}`,
+      "Name: " + name.trim(),
+      "Reply email: " + email.trim(),
+      "Affiliation: " + (affiliation.trim() || "Not provided"),
+      "Topic: " + track,
       "",
       message.trim(),
     ].join("\n");
 
-  const handleSubmit = (e: FormEvent) => {
-    e.preventDefault();
-    if (!name.trim() || !email.includes("@") || message.trim().length < 12) {
+  const handleSubmit = (event: FormEvent) => {
+    event.preventDefault();
+    if (
+      !name.trim() ||
+      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim()) ||
+      message.trim().length < 12
+    ) {
       setStatus("error");
       return;
     }
+
+    if (CONTACT_EMAIL) {
+      const subject = encodeURIComponent("GALFOLD inquiry — " + track);
+      const body = encodeURIComponent(buildDraft());
+      window.location.href = "mailto:" + CONTACT_EMAIL + "?subject=" + subject + "&body=" + body;
+      setStatus("opened");
+      return;
+    }
+
     setStatus("drafted");
   };
 
@@ -34,9 +52,9 @@ export function ColloquiumSection() {
     try {
       await navigator.clipboard.writeText(buildDraft());
       setCopied(true);
-      setTimeout(() => setCopied(false), 2200);
+      window.setTimeout(() => setCopied(false), 2200);
     } catch {
-      // Clipboard may be blocked in sandboxed frames
+      setCopied(false);
     }
   };
 
@@ -46,7 +64,6 @@ export function ColloquiumSection() {
       className="relative z-10 pt-28 pb-16 sm:pt-36"
       aria-labelledby="colloquium-heading"
     >
-      {/* Gentle bottom-weighted veil so the receding 3D galaxy breathes above the footer */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"
@@ -58,37 +75,72 @@ export function ColloquiumSection() {
 
       <div className="relative mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-14 xl:pl-24">
         <div className="flex flex-wrap items-center justify-between gap-3 hairline-t pt-5 font-telemetry text-[10px] uppercase tracking-[0.18em] text-[var(--ink-muted)]">
-          <span>06 · COLLOQUIUM — INQUIRY &amp; COLLABORATION</span>
+          <span>06 · COLLABORATION — CONTACT &amp; RESEARCH EXCHANGE</span>
           <span>Open Scientific Dialogue</span>
         </div>
 
         <div className="mt-14 grid grid-cols-1 gap-14 lg:grid-cols-12">
-          {/* Left invitation */}
           <div className="lg:col-span-5 space-y-6">
             <h2
               id="colloquium-heading"
               className="font-display text-[clamp(2.5rem,5vw,4.4rem)] leading-[0.98] text-[var(--ink)]"
             >
-              An open bench for{" "}
-              <em className="italic text-[var(--accent)]">careful</em> inquiry.
+              Research advances through{" "}
+              <em className="italic text-[var(--accent)]">dialogue.</em>
             </h2>
             <p className="text-[15px] leading-[1.75] text-[var(--ink-secondary)]">
-              GALFOLD welcomes correspondence from researchers, students, and
-              practitioners working across galactic morphology, cosmological
-              simulations, radiative transfer, geometric machine learning, inverse
-              problems, and scientific visualisation — including skeptical critique
-              and methodological discussion.
+              GALFOLD welcomes correspondence, technical feedback, critical
+              review, and collaboration discussions across computational
+              astrophysics, galaxy formation, inverse problems, geometric
+              learning, and scientific computing.
             </p>
 
-            <div className="hairline-t pt-5 space-y-3 text-[13px] text-[var(--ink-secondary)]">
+            <div className="hairline-t pt-5 space-y-4">
               <div className="font-telemetry text-[9.5px] uppercase tracking-[0.16em] text-[var(--ink-muted)]">
-                Areas of Conversation
+                Project links &amp; contact
+              </div>
+              <a
+                href={RESEARCH_REPO}
+                target="_blank"
+                rel="noreferrer"
+                className="flex items-center justify-between gap-4 text-[14px] text-[var(--ink)] hover:text-[var(--accent)]"
+              >
+                <span>GALFOLD · Scientific repository</span>
+                <ArrowUpRight size={14} />
+              </a>
+              <a
+                href={WEBSITE_REPO}
+                target="_blank"
+                rel="noreferrer"
+                className="flex items-center justify-between gap-4 text-[14px] text-[var(--ink)] hover:text-[var(--accent)]"
+              >
+                <span>Website source · GitHub</span>
+                <ArrowUpRight size={14} />
+              </a>
+              {CONTACT_EMAIL ? (
+                <a
+                  href={"mailto:" + CONTACT_EMAIL}
+                  className="flex items-center justify-between gap-4 text-[14px] text-[var(--ink)] hover:text-[var(--accent)]"
+                >
+                  <span>{CONTACT_EMAIL}</span>
+                  <ArrowUpRight size={14} />
+                </a>
+              ) : (
+                <p className="text-[12px] leading-relaxed text-[var(--ink-muted)]">
+                  Public contact email has not yet been configured.
+                </p>
+              )}
+            </div>
+
+            <div className="hairline-t pt-5 space-y-3">
+              <div className="font-telemetry text-[9.5px] uppercase tracking-[0.16em] text-[var(--ink-muted)]">
+                Areas of conversation
               </div>
               <div className="flex flex-wrap gap-x-4 gap-y-1.5 font-serif text-lg text-[var(--ink)]">
-                {INQUIRY_TRACKS.map((t, i) => (
-                  <span key={t}>
-                    {t}
-                    {i < INQUIRY_TRACKS.length - 1 && (
+                {INQUIRY_TRACKS.map((item, index) => (
+                  <span key={item}>
+                    {item}
+                    {index < INQUIRY_TRACKS.length - 1 && (
                       <span className="ml-4 text-[var(--ink-muted)]">·</span>
                     )}
                   </span>
@@ -96,15 +148,14 @@ export function ColloquiumSection() {
               </div>
             </div>
 
-            <p className="font-telemetry text-[10px] leading-relaxed text-[var(--ink-muted)]">
-              PROTOTYPE NOTE · This standalone site prototype does not transmit form
-              submissions to a remote server. Submitting formats a structured local
-              correspondence draft ready to copy into your mail client once an
-              official contact endpoint is connected.
+            <p className="font-telemetry text-[9.5px] leading-relaxed text-[var(--ink-muted)]">
+              PRIVACY · The site does not store form entries or transmit them
+              to an application server. When an address is configured, the
+              form opens the visitor's own email application with a prepared
+              message.
             </p>
           </div>
 
-          {/* Right correspondence form */}
           <div className="lg:col-span-7">
             <form
               onSubmit={handleSubmit}
@@ -119,9 +170,10 @@ export function ColloquiumSection() {
                   <input
                     type="text"
                     required
+                    autoComplete="name"
                     value={name}
-                    onChange={(e) => {
-                      setName(e.target.value);
+                    onChange={(event) => {
+                      setName(event.target.value);
                       if (status !== "idle") setStatus("idle");
                     }}
                     placeholder="Your name"
@@ -137,9 +189,10 @@ export function ColloquiumSection() {
                   <input
                     type="email"
                     required
+                    autoComplete="email"
                     value={email}
-                    onChange={(e) => {
-                      setEmail(e.target.value);
+                    onChange={(event) => {
+                      setEmail(event.target.value);
                       if (status !== "idle") setStatus("idle");
                     }}
                     placeholder="name@domain.org"
@@ -152,12 +205,13 @@ export function ColloquiumSection() {
               <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                 <label className="block">
                   <span className="font-telemetry text-[9.5px] uppercase tracking-[0.15em] text-[var(--ink-muted)]">
-                    Affiliation (Optional)
+                    Affiliation (optional)
                   </span>
                   <input
                     type="text"
+                    autoComplete="organization"
                     value={affiliation}
-                    onChange={(e) => setAffiliation(e.target.value)}
+                    onChange={(event) => setAffiliation(event.target.value)}
                     placeholder="Independent / group / lab"
                     className="mt-1.5 w-full border-b bg-transparent py-2 text-[14px] text-[var(--ink)] placeholder:text-[var(--ink-muted)] focus:border-[var(--accent)] focus:outline-none"
                     style={{ borderColor: "var(--rule-strong)" }}
@@ -170,14 +224,12 @@ export function ColloquiumSection() {
                   </span>
                   <select
                     value={track}
-                    onChange={(e) => setTrack(e.target.value)}
+                    onChange={(event) => setTrack(event.target.value)}
                     className="mt-1.5 w-full border-b bg-[var(--surface)] py-2 text-[14px] text-[var(--ink)] focus:border-[var(--accent)] focus:outline-none"
                     style={{ borderColor: "var(--rule-strong)" }}
                   >
-                    {INQUIRY_TRACKS.map((t) => (
-                      <option key={t} value={t}>
-                        {t}
-                      </option>
+                    {INQUIRY_TRACKS.map((item) => (
+                      <option key={item} value={item}>{item}</option>
                     ))}
                   </select>
                 </label>
@@ -188,14 +240,14 @@ export function ColloquiumSection() {
                   Message *
                 </span>
                 <textarea
-                  rows={4}
+                  rows={5}
                   required
                   value={message}
-                  onChange={(e) => {
-                    setMessage(e.target.value);
+                  onChange={(event) => {
+                    setMessage(event.target.value);
                     if (status !== "idle") setStatus("idle");
                   }}
-                  placeholder="Share a research question, feedback, or potential collaboration context..."
+                  placeholder="Share a research question, critical observation, or collaboration idea..."
                   className="mt-1.5 w-full resize-y border-b bg-transparent py-2 text-[14px] leading-relaxed text-[var(--ink)] placeholder:text-[var(--ink-muted)] focus:border-[var(--accent)] focus:outline-none"
                   style={{ borderColor: "var(--rule-strong)" }}
                 />
@@ -203,45 +255,48 @@ export function ColloquiumSection() {
 
               {status === "error" && (
                 <p className="font-telemetry text-[10.5px] text-[var(--dust)]" role="alert">
-                  Please enter your name, a valid email address, and a brief message
-                  (at least 12 characters).
+                  Enter your name, a valid reply email, and a message of at least 12 characters.
                 </p>
               )}
 
               {status === "drafted" && (
-                <div
-                  className="hairline-box p-4 space-y-3"
-                  style={{ backgroundColor: "rgba(var(--accent-rgb), 0.08)" }}
-                  role="status"
-                >
+                <div className="hairline-box p-4 space-y-3" role="status">
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="font-telemetry text-[10px] uppercase tracking-[0.15em] text-[var(--accent)]">
-                      Local Draft Prepared (Not Transmitted)
+                    <span className="font-telemetry text-[10px] uppercase tracking-[0.12em] text-[var(--accent)]">
+                      Message prepared · email address not configured
                     </span>
                     <button
                       type="button"
                       onClick={handleCopy}
-                      className="inline-flex items-center gap-1.5 font-telemetry text-[10px] uppercase tracking-[0.14em] text-[var(--ink)] hover:text-[var(--accent)] cursor-pointer"
+                      className="inline-flex items-center gap-1.5 font-telemetry text-[10px] uppercase tracking-[0.14em] text-[var(--ink)] hover:text-[var(--accent)]"
                     >
                       {copied ? <Check size={12} /> : <Copy size={12} />}
-                      <span>{copied ? "Copied" : "Copy Draft"}</span>
+                      <span>{copied ? "Copied" : "Copy message"}</span>
                     </button>
                   </div>
-                  <pre className="whitespace-pre-wrap break-words font-mono text-[11.5px] leading-relaxed text-[var(--ink-secondary)]">
-                    {buildDraft()}
-                  </pre>
+                  <p className="text-[12px] leading-relaxed text-[var(--ink-secondary)]">
+                    The message is ready to copy, but no recipient address has
+                    been configured for this website yet.
+                  </p>
                 </div>
+              )}
+
+              {status === "opened" && (
+                <p className="font-telemetry text-[10.5px] leading-relaxed text-[var(--signal)]" role="status">
+                  Your email application should open with the message filled in.
+                  Review it there and press Send; this website does not transmit it.
+                </p>
               )}
 
               <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
                 <span className="font-telemetry text-[9.5px] uppercase tracking-[0.13em] text-[var(--ink-muted)]">
-                  Client-side draft · Zero external tracking
+                  No server-side storage
                 </span>
                 <button
                   type="submit"
-                  className="inline-flex items-center gap-2 border border-[var(--accent)] px-5 py-2.5 font-telemetry text-[10.5px] uppercase tracking-[0.18em] text-[var(--accent)] transition-colors cursor-pointer hover:bg-[var(--accent)] hover:text-[var(--bg)] focus-visible:outline-1 focus-visible:outline-[var(--accent)]"
+                  className="inline-flex items-center gap-2 border border-[var(--accent)] px-5 py-2.5 font-telemetry text-[10.5px] uppercase tracking-[0.18em] text-[var(--accent)] transition-colors hover:bg-[var(--accent)] hover:text-[var(--bg)] focus-visible:outline-1 focus-visible:outline-[var(--accent)]"
                 >
-                  <span>Prepare Inquiry Draft</span>
+                  <span>{CONTACT_EMAIL ? "Open email draft" : "Prepare message"}</span>
                   <ArrowUpRight size={13} strokeWidth={1.6} />
                 </button>
               </div>
@@ -249,7 +304,6 @@ export function ColloquiumSection() {
           </div>
         </div>
 
-        {/* Colophon & Scientific Integrity Footer */}
         <footer className="mt-24 hairline-t pt-10">
           <div className="grid grid-cols-1 gap-8 md:grid-cols-12 md:items-end">
             <div className="md:col-span-5 space-y-3">
@@ -260,25 +314,34 @@ export function ColloquiumSection() {
                 </span>
               </div>
               <p className="max-w-sm text-[12.5px] leading-relaxed text-[var(--ink-muted)]">
-                An ongoing computational astrophysics research initiative exploring
-                three-dimensional galactic structure inference from incomplete
-                two-dimensional observations.
+                An independent computational astrophysics research initiative
+                exploring the hidden three-dimensional structure of galaxies
+                from incomplete multi-band images.
               </p>
             </div>
 
-            <div className="md:col-span-4 space-y-1.5 font-telemetry text-[9.5px] uppercase tracking-[0.14em] text-[var(--ink-muted)]">
-              <div>Colophon · Self-Contained Prototype</div>
-              <div>Type · Instrument Serif / IBM Plex Sans &amp; Mono</div>
-              <div>Graphics · Procedural GLSL &amp; Analytic Canvas</div>
-              <div>Keys · [P] Polarity · [F] Toggle 2D/3D Fold</div>
+            <div className="md:col-span-4 space-y-2 font-telemetry text-[9.5px] uppercase tracking-[0.14em] text-[var(--ink-muted)]">
+              <div>Colophon · Interactive research monograph</div>
+              <div>Graphics · Procedural WebGL and schematic diagrams</div>
+              <a href={RESEARCH_REPO} target="_blank" rel="noreferrer" className="inline-flex text-[var(--accent)] hover:text-[var(--ink)]">
+                Scientific repository ↗
+              </a>
+              <a href={WEBSITE_REPO} target="_blank" rel="noreferrer" className="inline-flex text-[var(--accent)] hover:text-[var(--ink)]">
+                Website source ↗
+              </a>
+              {CONTACT_EMAIL && (
+                <a href={"mailto:" + CONTACT_EMAIL} className="inline-flex text-[var(--accent)] hover:text-[var(--ink)]">
+                  Email contact ↗
+                </a>
+              )}
             </div>
 
             <div className="md:col-span-3 md:text-right font-telemetry text-[9.5px] uppercase tracking-[0.14em] text-[var(--ink-muted)] space-y-1.5">
-              <div>No real observations or model outputs shown</div>
+              <div>No real observations or validated model outputs shown</div>
               <a
                 href="#aperture"
-                onClick={(e) => {
-                  e.preventDefault();
+                onClick={(event) => {
+                  event.preventDefault();
                   window.scrollTo({ top: 0, behavior: "smooth" });
                 }}
                 className="inline-block text-[var(--accent)] hover:text-[var(--ink)] transition-colors"
