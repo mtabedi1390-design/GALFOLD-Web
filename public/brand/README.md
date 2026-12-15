@@ -1,22 +1,18 @@
 # GALFOLD Brand Assets
 
-Official logo kit for **GALFOLD** — probabilistic 3D galaxy reconstruction from IllustrisTNG.
-All files in this folder are true vectors (SVG): infinite resolution, tiny payload, ready for the web.
+Official website-ready logo artwork for **GALFOLD — Probabilistic 3D Inference**.
 
-## Files
+The files below are vector SVG artwork prepared from the high-resolution logo and wordmark images supplied for the project. They retain the visual forms and colors of those references. The wordmark and tagline are outlined paths in the SVGs, not editable text or embedded font files.
+
+## Web assets
 
 | File | Use |
 |---|---|
-| `galfold_mark.svg` | Hexagonal-G mark (vector master, extracted from the brand board) — icons, favicons, avatars |
-| `favicon.svg` | Drop-in favicon (the mark) |
-| `galfold_wordmark_final.svg` | Final wordmark: GALFOLD + star + tagline (for light backgrounds) |
-| `galfold_wordmark_final_white.svg` | All-white wordmark for dark backgrounds |
-| `galfold_lockup_final.svg` | Horizontal lockup: mark + final wordmark + tagline |
-| `galfold_lockup_final_white.svg` | White lockup for dark backgrounds |
-| `galfold_banner_final.svg` | 1500x500 dark banner — site header / social cover |
-
-> The original blackletter wordmark extraction from the brand board ships in the
-> design-kit archive; the final files above supersede it for production use.
+| `galfold_mark.svg` | Standalone ink + navy symbol for cream/light surfaces |
+| `galfold_mark_white.svg` | Standalone cream + blue symbol for dark surfaces |
+| `favicon.svg` | Theme-ready mark for the default dark site |
+| `galfold_wordmark_final.svg` | GALFOLD wordmark and `PROBABILISTIC 3D INFERENCE` tagline for light surfaces |
+| `galfold_wordmark_final_white.svg` | Cream + blue version for dark surfaces |
 
 ## Palette
 
@@ -29,12 +25,13 @@ All files in this folder are true vectors (SVG): infinite resolution, tiny paylo
 
 ## Typography
 
-- **Wordmark:** Dark Reborn — typed, then spaced; the nested G-A is the font's own kern pair (no letterforms were hand-drawn).
-- **Tagline:** EB Garamond, tracked caps — `PROBABILISTIC 3D INFERENCE`.
-- Both fonts are SIL Open Font License.
+- **Wordmark:** the supplied custom Dark Reborn display lettering, preserved as outlined vector geometry.
+- **Tagline:** `PROBABILISTIC 3D INFERENCE`, preserved as outlined, tracked uppercase lettering.
+- The source kit lists the source typefaces as SIL Open Font License. The production SVGs do not embed font files.
 
-## Usage notes
+## Usage
 
-- The SVGs are the masters — export PNGs at any size for papers, slides and posters.
-- On light backgrounds use the cream/white surface with the default (ink + navy) files.
-- On dark backgrounds use the `*_white` variants or `galfold_banner_final.svg`.
+- The site's dark POS chamber uses the cream + light-blue artwork.
+- The light NEG plate uses the ink + navy artwork on the official cream background.
+- The POS / NEG control switches the mark and wordmark variants with the site theme.
+- SVG artwork scales without raster blur. For print or other applications, export PNGs at the required output dimensions.
