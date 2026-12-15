@@ -77,7 +77,7 @@ interface DisplayWordmarkProps {
  * Entrance and scientific unfolding are deliberately separate:
  * - entrance wrappers use a proper eased transition from opposite sides;
  * - inner SVGs hinge around the real GAL | FOLD seam as fold changes;
- * - a restrained flat echo appears behind the lettering as depth opens.
+ * - each segment is clipped to its own non-overlapping SVG viewport.
  */
 export function GalfoldDisplayWordmark({
   fold,
@@ -92,8 +92,6 @@ export function GalfoldDisplayWordmark({
   const focusBlur = 8 * (1 - t);
   const hingeDegrees = f * 25;
   const separation = f * 22;
-  const echoOffset = f * 15;
-  const echoOpacity = reducedMotion ? 0 : f * 0.22 * t;
 
   const galEntrance: CSSProperties = {
     opacity: t,
@@ -150,33 +148,18 @@ export function GalfoldDisplayWordmark({
       data-fold={f.toFixed(3)}
       data-reveal={t.toFixed(3)}
     >
-      {/* The faint 2D projection stays behind the hinged 3D lettering. */}
-      <svg
-        viewBox="90 100 2380 450"
-        className="pointer-events-none absolute inset-0 h-full w-full"
-        style={{
-          color: "var(--accent)",
-          opacity: echoOpacity,
-          transform: `translate3d(0, ${echoOffset}px, -32px) scaleY(${1 - f * 0.12})`,
-        }}
-        aria-hidden="true"
-        focusable="false"
-      >
-        <path d={GALFOLD_V4_WORD_PATH} fill="currentColor" />
-      </svg>
-
       <h1
         className="relative m-0 flex h-full w-full items-center"
         style={{ transformStyle: "preserve-3d" }}
         aria-label="GALFOLD"
       >
         <div
-          className="relative block h-full w-[44.54%] shrink-0"
-          style={galEntrance}
+          className="relative block h-full shrink-0"
+          style={{ ...galEntrance, width: `${(1055 / 2380) * 100}%` }}
         >
           <svg
-            viewBox="90 100 1060 450"
-            className="block h-full w-full overflow-visible"
+            viewBox="90 100 1055 450"
+            className="block h-full w-full overflow-hidden"
             style={galHinge}
             aria-hidden="true"
             focusable="false"
@@ -186,12 +169,12 @@ export function GalfoldDisplayWordmark({
         </div>
 
         <div
-          className="relative block h-full w-[55.46%] shrink-0"
-          style={foldEntrance}
+          className="relative block h-full shrink-0"
+          style={{ ...foldEntrance, width: `${(1325 / 2380) * 100}%` }}
         >
           <svg
-            viewBox="1140 100 1320 450"
-            className="block h-full w-full overflow-visible"
+            viewBox="1145 100 1325 450"
+            className="block h-full w-full overflow-hidden"
             style={foldHinge}
             aria-hidden="true"
             focusable="false"
@@ -203,8 +186,9 @@ export function GalfoldDisplayWordmark({
         {/* The fold crease stays fixed at the true split between GAL and FOLD. */}
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute left-[44.54%] top-0 bottom-0 w-px"
+          className="pointer-events-none absolute top-0 bottom-0 w-px"
           style={{
+            left: `${(1055 / 2380) * 100}%`,
             background:
               "linear-gradient(180deg, transparent 0%, var(--accent) 24%, var(--accent) 76%, transparent 100%)",
             opacity: 0.22 + f * 0.68,
