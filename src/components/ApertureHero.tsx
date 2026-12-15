@@ -137,7 +137,7 @@ export function ApertureHero({
                 "radial-gradient(ellipse 58% 64% at 50% 44%, rgba(var(--bg-rgb), 0.68) 0%, transparent 100%)",
             }}
           />
-          <GalfoldDisplayWordmark fold={fold} reveal={reveal} polarity={polarity} />
+          <GalfoldDisplayWordmark fold={fold} reveal={reveal} polarity={polarity} reducedMotion={reducedMotion} />
           <p
             className="mt-3 max-w-xl font-serif text-xl italic leading-snug text-[var(--ink)] sm:text-2xl"
             style={{
