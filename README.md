@@ -1,36 +1,76 @@
-# GALFOLD — Research Monograph
+# GALFOLD — Interactive Research Monograph
 
-This repository contains the public GALFOLD research website. It is intentionally an **editorial research monograph**, not a scientific workbench or a deployed 3D-inference system.
+GALFOLD is an independent computational-astrophysics research initiative investigating whether physically plausible three-dimensional galaxy structure can be inferred from incomplete, noisy, multi-band two-dimensional observations.
 
-## What the site explains
+This repository contains the public presentation website. It is separate from the scientific GALFOLD repository and is not the inference pipeline itself.
 
-- Why galaxy imaging is a line-of-sight projection of a three-dimensional source.
-- How projection degeneracy, viewing geometry, dust and instrumental effects limit deprojection.
-- The distinction between measured image evidence, hidden 3D structure and auxiliary constraints.
-- Why simulation-derived reference structures are useful, and why they are not observational validation.
-- GALFOLD's forward/inverse research framing, current stage and explicit non-claims.
+## Scientific scope and interpretation
 
-The single interactive example is a normalized teaching diagram showing two depth profiles with the same integrated intensity. It is not a telescope simulator, a radiative-transfer solver, a trained model or a benchmark.
+The website explains the projection inverse problem through an editorial research narrative, a continuous procedural 3D scene, a simplified sightline demonstration, and a morphology atlas.
 
-All galaxy diagrams on the site are conceptual illustrations. No completed, validated 3D reconstruction system, quantitative accuracy score, survey validation or peer-reviewed GALFOLD result is claimed.
+- The continuous 3D scene and morphology plates are procedural illustrations, not real telescope observations or outputs from a trained GALFOLD model.
+- The sightline example uses normalized contributions to show how different depth arrangements can produce the same integrated brightness. It is an educational construction, not a physical galaxy simulation or a benchmark.
+- The atlas retains a small number of meaningful interactions: choose a morphology, select a viewing direction, and rotate the procedural view.
+- Controls that previously resembled calibrated PSF, sky-noise, or quantitative reconstruction diagnostics have been removed because they did not implement those physical operations or validated metrics.
+- Dust attenuation is discussed as part of the forward problem; the displayed absorption-only expression is not full radiative transfer.
+- No completed or validated 3D inference model, quantitative accuracy claim, real-survey validation, institutional endorsement, or peer-reviewed result is announced here.
 
-## Stack and deployment
+The site distinguishes established projection geometry, current data foundations, exploratory implementation, and long-term scientific objectives. Preserve those distinctions in future edits.
 
-The production website is a self-contained HTML/CSS/JavaScript monograph. There is no React runtime, Three.js scene, GPU animation loop, model endpoint or database.
+## Contact form
 
-Requirements: Node.js 20+ and npm.
+The contact form does not store submissions on a server. Configure the recipient address as the Vite build-time variable VITE_GALFOLD_CONTACT_EMAIL:
 
-```bash
+~~~bash
+VITE_GALFOLD_CONTACT_EMAIL=contact@example.org
+~~~
+
+See .env.example for the variable name. Once configured, the form opens the visitor's own email application with a prepared draft; the visitor reviews and sends it. Without the variable, the form provides a copyable message and clearly reports that no recipient is configured.
+
+## Stack
+
+- React 19
+- TypeScript
+- Vite 7
+- Three.js
+- Tailwind CSS 4
+- vite-plugin-singlefile for a single-file production HTML output
+
+## Local development
+
+Requirements: a current Node.js release supported by Vite 7 and npm.
+
+~~~bash
 npm ci
+npm run dev
+~~~
+
+Create a production build:
+
+~~~bash
 npm run build
-```
+npm run preview
+~~~
 
-The build copies `index.html` and the small static asset directory into `dist/`. Vercel settings: no framework preset, install command `npm ci`, build command `npm run build`, output directory `dist`.
+The Vite production output is written to dist/.
 
-## Research context
+## Vercel
 
-IllustrisTNG is described as simulation-derived reference data, not observational data or an institutional endorsement. See the site's selected foundations for references on deprojection, IllustrisTNG and telescope point-spread functions.
+Project settings:
+
+- Framework: Vite
+- Install command: npm ci
+- Build command: npm run build
+- Output directory: dist
+- Root directory: repository root
+
+Set VITE_GALFOLD_CONTACT_EMAIL in the Vercel project environment variables before deploying to enable the email recipient link and pre-addressed form.
+
+## Repositories
+
+- Scientific project: https://github.com/mtabedi1390-design/GALFOLD
+- Website source: https://github.com/mtabedi1390-design/GALFOLD-Web
 
 ## License
 
-The repository retains its Apache License 2.0 in `LICENSE`. Third-party typefaces are loaded from Google Fonts and remain subject to their own font licenses.
+The repository's Apache License 2.0 is retained in LICENSE.
