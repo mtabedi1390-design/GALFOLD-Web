@@ -1,4 +1,5 @@
 import type { CSSProperties } from "react";
+import { GALFOLD_HERO_PATHS } from "./brandHeroPaths";
 
 type Polarity = "positive" | "negative";
 
@@ -18,7 +19,7 @@ const wordmarkSrc = (polarity: Polarity) =>
     ? "/brand/galfold_wordmark_final_white.svg"
     : "/brand/galfold_wordmark_final.svg";
 
-/** Official GALFOLD symbol, with a theme-aware ink treatment. */
+/** Official compact symbol used in navigation and the mobile index. */
 export function GalfoldMark({
   className = "",
   size = 24,
@@ -43,7 +44,7 @@ interface LockupProps {
   className?: string;
 }
 
-/** Complete official wordmark and its "PROBABILISTIC 3D INFERENCE" signature. */
+/** Compact official wordmark used in the persistent navigation. */
 export function GalfoldLockup({
   polarity,
   width = 160,
@@ -64,16 +65,17 @@ export function GalfoldLockup({
 interface DisplayWordmarkProps {
   /** 0 = flat 2D focal plane, 1 = unfolded 3D depth */
   fold: number;
-  /** 0..1 initial mount focus reveal */
+  /** 0..1 initial mount reveal */
   reveal: number;
   polarity: Polarity;
   reducedMotion?: boolean;
 }
 
 /**
- * Official vector wordmark with the original kinetic fold restored:
- * GAL and FOLD hinge away from the central line-of-sight axis while a faint
- * projected echo remains on the 2D focal plane behind them.
+ * Primary homepage lockup, rebuilt from the supplied brand-sheet artwork.
+ * The lower specimen row is intentionally excluded. GAL and FOLD are
+ * separate vector groups, so they enter from their own sides rather than
+ * being split at the midpoint of the full logo.
  */
 export function GalfoldDisplayWordmark({
   fold,
@@ -81,98 +83,109 @@ export function GalfoldDisplayWordmark({
   polarity,
   reducedMotion = false,
 }: DisplayWordmarkProps) {
-  const motionFold = reducedMotion ? 0 : fold;
-  const hingeDeg = motionFold * 18;
-  const splitPx = motionFold * 10;
-  const echoOffset = motionFold * 14;
-  const echoOpacity = reducedMotion ? 0 : Math.min(0.24, motionFold * 0.3) * reveal;
-  const focusBlur = (1 - reveal) * 8;
-  const compression = 1 - motionFold * 0.06;
-  const src = wordmarkSrc(polarity);
+  const t = reducedMotion ? 1 : reveal;
+  const outward = reducedMotion ? 0 : (1 - t) * 66 + fold * 3.5;
+  const blur = reducedMotion ? 0 : (1 - t) * 7;
 
-  const imageStyle: CSSProperties = {
-    transformOrigin: "50% 50%",
-    backfaceVisibility: "hidden",
+  const markStyle: CSSProperties = {
+    opacity: t,
+    filter: blur > 0.05 ? `blur(${blur.toFixed(2)}px)` : undefined,
+    transform: reducedMotion
+      ? "none"
+      : `translate3d(${(1 - t) * -13}px, ${(1 - t) * -5}px, 0) scale(${0.94 + t * 0.06})`,
     transition: reducedMotion
       ? "none"
-      : "transform 620ms cubic-bezier(0.22,1,0.36,1)",
+      : "opacity 1050ms cubic-bezier(0.16,1,0.3,1), transform 1250ms cubic-bezier(0.16,1,0.3,1), filter 1100ms ease",
+  };
+
+  const galStyle: CSSProperties = {
+    opacity: t,
+    filter: blur > 0.05 ? `blur(${blur.toFixed(2)}px)` : undefined,
+    transformOrigin: "100% 50%",
+    transform: reducedMotion
+      ? "none"
+      : `translate3d(-${outward}px, 0, 0) rotateY(${(1 - t) * 11 + fold * 1.4}deg) scale(${0.965 + t * 0.035})`,
+    transition: reducedMotion
+      ? "none"
+      : "opacity 980ms cubic-bezier(0.16,1,0.3,1) 80ms, transform 1280ms cubic-bezier(0.16,1,0.3,1) 80ms, filter 1100ms ease 80ms",
+    backfaceVisibility: "hidden",
+  };
+
+  const foldStyle: CSSProperties = {
+    opacity: t,
+    filter: blur > 0.05 ? `blur(${blur.toFixed(2)}px)` : undefined,
+    transformOrigin: "0% 50%",
+    transform: reducedMotion
+      ? "none"
+      : `translate3d(${outward}px, 0, 0) rotateY(-${(1 - t) * 11 + fold * 1.4}deg) scale(${0.965 + t * 0.035})`,
+    transition: reducedMotion
+      ? "none"
+      : "opacity 1040ms cubic-bezier(0.16,1,0.3,1) 145ms, transform 1320ms cubic-bezier(0.16,1,0.3,1) 145ms, filter 1150ms ease 145ms",
+    backfaceVisibility: "hidden",
+  };
+
+  const taglineStyle: CSSProperties = {
+    opacity: t,
+    filter: blur > 0.05 ? `blur(${(blur * 0.7).toFixed(2)}px)` : undefined,
+    transform: reducedMotion ? "none" : `translate3d(0, ${(1 - t) * 12}px, 0)`,
+    transition: reducedMotion
+      ? "none"
+      : "opacity 1050ms cubic-bezier(0.16,1,0.3,1) 430ms, transform 1150ms cubic-bezier(0.16,1,0.3,1) 430ms, filter 1000ms ease 430ms",
   };
 
   return (
     <div
       className="relative inline-flex w-full items-center justify-center select-none"
-      style={{
-        width: "min(86vw, 720px)",
-        aspectRatio: "1924 / 694",
-        perspective: "1100px",
-        opacity: reveal,
-        filter: focusBlur > 0.05 ? `blur(${focusBlur.toFixed(2)}px)` : undefined,
-        transition: reducedMotion
-          ? "none"
-          : "opacity 900ms cubic-bezier(0.22,1,0.36,1), filter 900ms cubic-bezier(0.22,1,0.36,1)",
-      }}
+      style={{ width: "min(86vw, 760px)", perspective: "1300px" }}
     >
       <h1
-        className="absolute inset-0 m-0"
+        className="m-0 flex w-full items-center"
         aria-label="GALFOLD — Probabilistic 3D Inference"
+        data-polarity={polarity}
       >
-        {/* Flat projected echo on the original 2D focal plane. */}
-        <img
-          src={src}
-          alt=""
+        <svg
+          viewBox="0 0 320 350"
+          className="block h-auto w-[24.5%] shrink-0"
+          style={{ color: "var(--ink)", ...markStyle }}
           aria-hidden="true"
-          draggable={false}
-          className="absolute inset-0 h-full w-full object-fill"
-          style={{
-            opacity: echoOpacity,
-            transform: `translate3d(0, ${echoOffset}px, -36px) scaleY(${1 - motionFold * 0.12})`,
-            transformOrigin: "center center",
-            transition: reducedMotion
-              ? "none"
-              : "opacity 620ms cubic-bezier(0.22,1,0.36,1), transform 620ms cubic-bezier(0.22,1,0.36,1)",
-          }}
-        />
+          focusable="false"
+        >
+          <path d={GALFOLD_HERO_PATHS.mark_ink} fill="currentColor" fillRule="evenodd" />
+          <path d={GALFOLD_HERO_PATHS.mark_accent} fill="var(--accent)" fillRule="evenodd" />
+        </svg>
 
-        {/* Left half: GAL. The image is clipped at the optical crease. */}
-        <img
-          src={src}
-          alt=""
-          aria-hidden="true"
-          draggable={false}
-          className="absolute inset-0 h-full w-full object-fill"
-          style={{
-            ...imageStyle,
-            clipPath: "inset(0 50% 0 0)",
-            transform: `translate3d(${-splitPx}px, 0, 0) rotateY(${hingeDeg}deg) scaleY(${compression})`,
-          }}
-        />
+        <div className="ml-[3.05%] min-w-0 flex-1">
+          <div className="flex w-full items-center">
+            <svg
+              viewBox="0 0 436 235"
+              className="block h-auto w-[46.1%] shrink-0 overflow-visible"
+              style={{ color: "var(--ink)", ...galStyle }}
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path d={GALFOLD_HERO_PATHS.gal_ink} fill="currentColor" fillRule="evenodd" />
+            </svg>
+            <svg
+              viewBox="0 0 510 235"
+              className="block h-auto w-[53.9%] shrink-0 overflow-visible"
+              style={{ color: "var(--ink)", ...foldStyle }}
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path d={GALFOLD_HERO_PATHS.fold_ink} fill="currentColor" fillRule="evenodd" />
+            </svg>
+          </div>
 
-        {/* Right half: FOLD. It opens in the opposite direction. */}
-        <img
-          src={src}
-          alt=""
-          aria-hidden="true"
-          draggable={false}
-          className="absolute inset-0 h-full w-full object-fill"
-          style={{
-            ...imageStyle,
-            clipPath: "inset(0 0 0 50%)",
-            transform: `translate3d(${splitPx}px, 0, 0) rotateY(${-hingeDeg}deg) scaleY(${compression})`,
-          }}
-        />
-
-        {/* The central line marks the line-of-sight fold axis. */}
-        <span
-          aria-hidden="true"
-          className="pointer-events-none absolute bottom-[9%] left-1/2 top-[9%] w-px -translate-x-1/2"
-          style={{
-            background:
-              "linear-gradient(180deg, transparent 0%, var(--accent) 24%, var(--accent) 76%, transparent 100%)",
-            opacity: 0.18 + motionFold * 0.56,
-            transform: `translateX(-50%) scaleY(${0.76 + motionFold * 0.36})`,
-            transition: reducedMotion ? "none" : "opacity 620ms ease, transform 620ms ease",
-          }}
-        />
+          <svg
+            viewBox="0 0 955 48"
+            className="mt-[1.27%] ml-[-0.5%] block h-auto w-[101%]"
+            style={{ color: "var(--ink)", ...taglineStyle }}
+            aria-hidden="true"
+            focusable="false"
+          >
+            <path d={GALFOLD_HERO_PATHS.tagline_ink} fill="currentColor" fillRule="evenodd" />
+          </svg>
+        </div>
       </h1>
     </div>
   );
