@@ -1,60 +1,36 @@
-# GALFOLD — Interactive Research Monograph
+# GALFOLD — Research Monograph
 
-GALFOLD is an independent computational-astrophysics research initiative investigating how physically plausible three-dimensional galaxy structure may be inferred from incomplete, noisy, multi-band two-dimensional observations.
+This repository contains the public GALFOLD research website. It is intentionally an **editorial research monograph**, not a scientific workbench or a deployed 3D-inference system.
 
-This repository contains the **public presentation website** for GALFOLD. It is separate from the scientific GALFOLD research repository and is not the inference pipeline itself.
+## What the site explains
 
-## Scientific scope and interpretation
+- Why galaxy imaging is a line-of-sight projection of a three-dimensional source.
+- How projection degeneracy, viewing geometry, dust and instrumental effects limit deprojection.
+- The distinction between measured image evidence, hidden 3D structure and auxiliary constraints.
+- Why simulation-derived reference structures are useful, and why they are not observational validation.
+- GALFOLD's forward/inverse research framing, current stage and explicit non-claims.
 
-The site presents the inverse-problem motivation through explanatory text, procedural morphology plates, and interactive geometric demonstrations.
+The single interactive example is a normalized teaching diagram showing two depth profiles with the same integrated intensity. It is not a telescope simulator, a radiative-transfer solver, a trained model or a benchmark.
 
-- The galaxies and morphology plates in the Atlas are procedural or analytic illustrations.
-- The Projection Null-Space Lab uses idealized synthetic constructions to explain projection degeneracy; it is not a trained reconstruction system.
-- Its dust, seeing/PSF, and noise controls are simplified teaching analogues, not a calibrated telescope simulator or full radiative-transfer pipeline.
-- The site's visuals are not real telescope observations and are not outputs of a trained GALFOLD model.
-- No validated 3D reconstruction model, quantitative accuracy claim, survey validation, or peer-reviewed result is announced here.
+All galaxy diagrams on the site are conceptual illustrations. No completed, validated 3D reconstruction system, quantitative accuracy score, survey validation or peer-reviewed GALFOLD result is claimed.
 
-These distinctions are also stated in the site's research-integrity section. Do not remove or weaken them without scientific review.
+## Stack and deployment
 
-## Stack
+The production website is a self-contained HTML/CSS/JavaScript monograph. There is no React runtime, Three.js scene, GPU animation loop, model endpoint or database.
 
-- React 19
-- TypeScript
-- Vite 7
-- Three.js
-- Tailwind CSS 4
-- `vite-plugin-singlefile` for a single-file production HTML output
-
-## Local development
-
-Requirements: a current Node.js release supported by Vite 7 and npm.
+Requirements: Node.js 20+ and npm.
 
 ```bash
 npm ci
-npm run dev
-```
-
-Create a production build:
-
-```bash
 npm run build
-npm run preview
 ```
 
-The Vite production output is written to `dist/`.
+The build copies `index.html` and the small static asset directory into `dist/`. Vercel settings: no framework preset, install command `npm ci`, build command `npm run build`, output directory `dist`.
 
-## Vercel
+## Research context
 
-Project settings:
-
-- Framework: Vite
-- Install command: `npm ci`
-- Build command: `npm run build`
-- Output directory: `dist`
-- Root directory: repository root
-
-Vercel builds are triggered from the connected Git repository's production branch.
+IllustrisTNG is described as simulation-derived reference data, not observational data or an institutional endorsement. See the site's selected foundations for references on deprojection, IllustrisTNG and telescope point-spread functions.
 
 ## License
 
-The repository's Apache License 2.0 is retained in `LICENSE`.
+The repository retains its Apache License 2.0 in `LICENSE`. Third-party typefaces are loaded from Google Fonts and remain subject to their own font licenses.
