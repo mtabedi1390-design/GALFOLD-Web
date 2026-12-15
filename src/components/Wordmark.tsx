@@ -1,3 +1,5 @@
+import type { CSSProperties } from "react";
+
 type Polarity = "positive" | "negative";
 
 interface MarkProps {
@@ -88,7 +90,7 @@ export function GalfoldDisplayWordmark({
   const compression = 1 - motionFold * 0.06;
   const src = wordmarkSrc(polarity);
 
-  const imageStyle: React.CSSProperties = {
+  const imageStyle: CSSProperties = {
     transformOrigin: "50% 50%",
     backfaceVisibility: "hidden",
     transition: reducedMotion
