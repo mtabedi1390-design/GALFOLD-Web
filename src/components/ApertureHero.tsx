@@ -110,60 +110,168 @@ export function ApertureHero({
           }}
         />
 
-        {/* Sunrise spilling from the lower-right edge of the wordmark.
-            Broad, feathered beams illuminate the page rather than duplicating the letters. */}
+        {/* Cinematic solar emergence: directional volumetric beams and in-camera polygon ghosts. */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 z-[1] overflow-hidden"
         >
+          {/* This point tracks the visible lower-right edge of the responsive wordmark. */}
           <div
-            className="absolute inset-0"
-            style={{
-              opacity: (0.48 + fold * 0.42) * (reducedMotion ? 0.7 : 1),
-              background: `
-                radial-gradient(ellipse 54vw 42vh at calc(50% + min(44vw, 395px)) 31%,
-                  rgba(255, 220, 166, 0.18) 0%,
-                  rgba(236, 174, 103, 0.105) 18%,
-                  rgba(210, 139, 72, 0.045) 43%,
-                  transparent 74%),
-                conic-gradient(from 116deg at calc(50% + min(44vw, 395px)) 31%,
-                  transparent 0deg,
-                  rgba(245, 190, 116, 0.018) 5deg,
-                  rgba(245, 190, 116, 0.075) 21deg,
-                  rgba(245, 190, 116, 0.025) 38deg,
-                  transparent 55deg 360deg),
-                conic-gradient(from 130deg at calc(50% + min(44vw, 395px)) 31%,
-                  transparent 0deg,
-                  rgba(255, 230, 188, 0.12) 3deg,
-                  rgba(255, 220, 166, 0.035) 9deg,
-                  transparent 19deg 360deg),
-                radial-gradient(ellipse 74vw 58vh at calc(50% + min(50vw, 455px)) 70%,
-                  rgba(201, 130, 73, 0.035) 0%,
-                  transparent 76%)
-              `,
-              filter: `blur(${18 + fold * 10}px)`,
-              mixBlendMode: polarity === "positive" ? "screen" : "normal",
-              transform: `scale(${1 + fold * 0.035})`,
-              transition: reducedMotion
-                ? "none"
-                : "opacity 900ms cubic-bezier(0.16,1,0.3,1), transform 1200ms cubic-bezier(0.16,1,0.3,1), filter 1200ms ease",
-            }}
-          />
-          <div
-            className="absolute h-20 w-20 -translate-x-1/2 -translate-y-1/2 rounded-full"
+            className="absolute"
             style={{
               left: "calc(50% + min(44vw, 395px))",
               top: "31%",
-              opacity: (0.36 + fold * 0.5) * (reducedMotion ? 0.72 : 1),
-              background:
-                "radial-gradient(circle, rgba(255,246,220,0.58) 0%, rgba(255,207,139,0.23) 22%, rgba(225,151,82,0.075) 46%, transparent 72%)",
-              filter: "blur(5px)",
-              mixBlendMode: polarity === "positive" ? "screen" : "normal",
-              transition: reducedMotion ? "none" : "opacity 850ms ease",
+              mixBlendMode: polarity === "positive" ? "screen" : "lighten",
             }}
-          />
-        </div>
+          >
+            <svg
+              viewBox="0 0 2000 1500"
+              preserveAspectRatio="none"
+              className="pointer-events-none absolute max-sm:opacity-70"
+              style={{
+                left: "-100vw",
+                top: "-31vh",
+                width: "200vw",
+                height: "150vh",
+                opacity: 0.58 + fold * 0.34,
+                transition: reducedMotion ? "none" : "opacity 700ms ease-out",
+              }}
+              focusable="false"
+            >
+              <defs>
+                <radialGradient id="galfold-solar-corona">
+                  <stop offset="0%" stopColor="#fff8e9" stopOpacity="0.62" />
+                  <stop offset="12%" stopColor="#ffe7bd" stopOpacity="0.42" />
+                  <stop offset="34%" stopColor="#ffc77f" stopOpacity="0.18" />
+                  <stop offset="68%" stopColor="#e9a65f" stopOpacity="0.045" />
+                  <stop offset="100%" stopColor="#e9a65f" stopOpacity="0" />
+                </radialGradient>
+                <radialGradient id="galfold-solar-core">
+                  <stop offset="0%" stopColor="#ffffff" stopOpacity="0.96" />
+                  <stop offset="35%" stopColor="#fff0d3" stopOpacity="0.78" />
+                  <stop offset="100%" stopColor="#ffbd72" stopOpacity="0" />
+                </radialGradient>
+                <linearGradient id="galfold-beam-left" x1="1000" y1="310" x2="0" y2="1060" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stopColor="#ffe8c7" stopOpacity="0.19" />
+                  <stop offset="30%" stopColor="#f4c58e" stopOpacity="0.095" />
+                  <stop offset="72%" stopColor="#e9b77f" stopOpacity="0.025" />
+                  <stop offset="100%" stopColor="#e9b77f" stopOpacity="0" />
+                </linearGradient>
+                <linearGradient id="galfold-beam-center" x1="1000" y1="310" x2="620" y2="1450" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stopColor="#fff0d5" stopOpacity="0.16" />
+                  <stop offset="38%" stopColor="#f6c98e" stopOpacity="0.065" />
+                  <stop offset="100%" stopColor="#f6c98e" stopOpacity="0" />
+                </linearGradient>
+                <linearGradient id="galfold-beam-right" x1="1000" y1="310" x2="1500" y2="1400" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stopColor="#ffe5c0" stopOpacity="0.13" />
+                  <stop offset="45%" stopColor="#efbd84" stopOpacity="0.045" />
+                  <stop offset="100%" stopColor="#efbd84" stopOpacity="0" />
+                </linearGradient>
+                <linearGradient id="galfold-beam-far" x1="1000" y1="310" x2="2000" y2="850" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stopColor="#fff0d8" stopOpacity="0.11" />
+                  <stop offset="46%" stopColor="#efc18d" stopOpacity="0.035" />
+                  <stop offset="100%" stopColor="#efc18d" stopOpacity="0" />
+                </linearGradient>
+                <linearGradient id="galfold-diffraction" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stopColor="#fff2dc" stopOpacity="0" />
+                  <stop offset="48%" stopColor="#fff1d7" stopOpacity="0.82" />
+                  <stop offset="100%" stopColor="#fff2dc" stopOpacity="0" />
+                </linearGradient>
+                <linearGradient id="galfold-ghost-glass" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stopColor="#e8f7f1" stopOpacity="0.25" />
+                  <stop offset="42%" stopColor="#a8d7d1" stopOpacity="0.08" />
+                  <stop offset="100%" stopColor="#f7c58c" stopOpacity="0.17" />
+                </linearGradient>
+                <linearGradient id="galfold-ghost-warm" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stopColor="#fff0d9" stopOpacity="0.3" />
+                  <stop offset="100%" stopColor="#e8a96a" stopOpacity="0.08" />
+                </linearGradient>
+                <filter id="galfold-beam-soften" x="-35%" y="-35%" width="170%" height="170%">
+                  <feGaussianBlur stdDeviation="24" />
+                </filter>
+                <filter id="galfold-ghost-bloom" x="-60%" y="-60%" width="220%" height="220%">
+                  <feGaussianBlur stdDeviation="3.5" />
+                </filter>
+              </defs>
 
+              {/* Wide, low-energy shafts establish the direction of the light. */}
+              <path d="M1000 310 L0 650 L0 1240 Z" fill="url(#galfold-beam-left)" filter="url(#galfold-beam-soften)" />
+              <path d="M1000 310 L380 1500 L570 1500 Z" fill="url(#galfold-beam-center)" filter="url(#galfold-beam-soften)" />
+              <path d="M1000 310 L1330 1500 L1510 1500 Z" fill="url(#galfold-beam-right)" filter="url(#galfold-beam-soften)" />
+              <path d="M1000 310 L2000 690 L2000 930 Z" fill="url(#galfold-beam-far)" filter="url(#galfold-beam-soften)" />
+
+              {/* A handful of sharper shafts make the volumetric fan legible. */}
+              <g fill="none" strokeLinecap="round">
+                <path d="M1000 310 L120 1190" stroke="#ffe8c8" strokeOpacity="0.15" strokeWidth="7" />
+                <path d="M1000 310 L510 1480" stroke="#ffe8c8" strokeOpacity="0.12" strokeWidth="5" />
+                <path d="M1000 310 L1430 1450" stroke="#ffe8c8" strokeOpacity="0.105" strokeWidth="6" />
+                <path d="M1000 310 L1880 860" stroke="#ffe8c8" strokeOpacity="0.09" strokeWidth="5" />
+                <path d="M1000 310 L120 1190" stroke="#fff4e2" strokeOpacity="0.2" strokeWidth="1.1" />
+                <path d="M1000 310 L510 1480" stroke="#fff4e2" strokeOpacity="0.18" strokeWidth="1" />
+                <path d="M1000 310 L1430 1450" stroke="#fff4e2" strokeOpacity="0.16" strokeWidth="1" />
+              </g>
+
+              {/* Solar corona and the narrow bright rim visible around the foreground wordmark. */}
+              <ellipse cx="1000" cy="310" rx="150" ry="118" fill="url(#galfold-solar-corona)" filter="url(#galfold-beam-soften)" />
+              <path
+                d="M918 245 A94 82 0 0 1 1087 337"
+                fill="none"
+                stroke="#ffe8c8"
+                strokeOpacity="0.72"
+                strokeWidth="2.1"
+              />
+              <path
+                d="M908 238 A108 94 0 0 1 1097 348"
+                fill="none"
+                stroke="#f4bd7d"
+                strokeOpacity="0.23"
+                strokeWidth="8"
+                filter="url(#galfold-ghost-bloom)"
+              />
+              <ellipse cx="1000" cy="310" rx="35" ry="28" fill="url(#galfold-solar-core)" />
+
+              {/* A restrained anamorphic diffraction star at the point source. */}
+              <g fill="none" stroke="url(#galfold-diffraction)" strokeLinecap="round">
+                <path d="M748 310 H1252" strokeWidth="1.7" opacity="0.55" />
+                <path d="M1000 165 V454" strokeWidth="1.15" opacity="0.32" />
+                <path d="M866 205 L1134 415" strokeWidth="1" opacity="0.22" />
+                <path d="M866 415 L1134 205" strokeWidth="0.85" opacity="0.18" />
+              </g>
+
+              {/* Polygonal lens ghosts run along the opposite optical axis. */}
+              <g className="max-sm:hidden">
+                <g transform="translate(866 415)" opacity="0.42">
+                  <polygon points="0,-22 20,-11 20,11 0,22 -20,11 -20,-11" fill="url(#galfold-ghost-warm)" stroke="#ffe2bc" strokeOpacity="0.62" strokeWidth="1.2" />
+                  <path d="M-10 -10 L0 -16 L12 -8" fill="none" stroke="#fff1dc" strokeOpacity="0.42" strokeWidth="1" />
+                </g>
+                <g transform="translate(720 520)" opacity="0.34">
+                  <polygon points="0,-42 37,-22 37,22 0,42 -37,22 -37,-22" fill="url(#galfold-ghost-glass)" stroke="#bce3d9" strokeOpacity="0.66" strokeWidth="1.5" />
+                  <polygon points="0,-25 22,-13 22,13 0,25 -22,13 -22,-13" fill="none" stroke="#f5d6b1" strokeOpacity="0.28" strokeWidth="1" />
+                  <path d="M-25 -14 L0 -28 L25 -14" fill="none" stroke="#e8f7f1" strokeOpacity="0.38" strokeWidth="1" />
+                </g>
+                <g transform="translate(535 650)" opacity="0.3">
+                  <polygon points="0,-31 27,-16 27,16 0,31 -27,16 -27,-16" fill="url(#galfold-ghost-glass)" stroke="#d4e9df" strokeOpacity="0.58" strokeWidth="1.25" />
+                  <path d="M-15 -9 L0 -18 L16 -9 M0 -18 V18" fill="none" stroke="#fff0d9" strokeOpacity="0.3" strokeWidth="0.9" />
+                </g>
+                <g transform="translate(365 770)" opacity="0.26">
+                  <polygon points="0,-20 18,-10 18,10 0,20 -18,10 -18,-10" fill="url(#galfold-ghost-warm)" stroke="#f8d7b1" strokeOpacity="0.5" strokeWidth="1" />
+                </g>
+                <g transform="translate(1004 365)" opacity="0.22">
+                  <polygon points="0,-14 13,-7 13,7 0,14 -13,7 -13,-7" fill="url(#galfold-ghost-warm)" stroke="#fff0da" strokeOpacity="0.62" strokeWidth="0.9" />
+                </g>
+              </g>
+
+              {/* A faint optical-axis streak ties the source and internal reflections together. */}
+              <path
+                d="M1190 275 L250 850"
+                fill="none"
+                stroke="#d9e8df"
+                strokeOpacity="0.13"
+                strokeWidth="1.25"
+              />
+            </svg>
+          </div>
+        </div>
 
         {/* Upper hairline metadata — single quiet line */}
         <div className="relative z-10 mx-auto flex w-full max-w-[1440px] items-center justify-between pt-2 font-telemetry text-[10px] uppercase tracking-[0.18em] text-[var(--ink-muted)]">
