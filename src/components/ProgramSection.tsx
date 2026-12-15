@@ -1,20 +1,7 @@
-import { useState } from "react";
-import {
-  EPISTEMIC_TIERS,
-  HORIZON_ENTRIES,
-  NON_CLAIMS,
-  type EpistemicTierId,
-} from "../data/galfold";
+import { HORIZON_ENTRIES, NON_CLAIMS } from "../data/galfold";
 import { EpistemicBadge } from "./EpistemicBadge";
 
 export function ProgramSection() {
-  const [filter, setFilter] = useState<EpistemicTierId | "all">("all");
-
-  const visible =
-    filter === "all"
-      ? HORIZON_ENTRIES
-      : HORIZON_ENTRIES.filter((e) => e.tier === filter);
-
   return (
     <section
       id="program"
@@ -23,8 +10,8 @@ export function ProgramSection() {
     >
       <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-14 xl:pl-24">
         <div className="flex flex-wrap items-center justify-between gap-3 hairline-t pt-5 font-telemetry text-[10px] uppercase tracking-[0.18em] text-[var(--ink-muted)]">
-          <span>05 · PROGRAM — HORIZON &amp; EPISTEMIC LEDGER</span>
-          <span>Qualitative Research Progression</span>
+          <span>05 · PROGRAM — RESEARCH STATUS &amp; OPEN OBJECTIVES</span>
+          <span>Qualitative status, not performance claims</span>
         </div>
 
         <div className="mt-12 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-end">
@@ -33,63 +20,21 @@ export function ProgramSection() {
               id="program-heading"
               className="font-display text-[clamp(2.3rem,4.6vw,4rem)] leading-[1.0] text-[var(--ink)]"
             >
-              Progress measured by{" "}
-              <em className="italic text-[var(--accent)]">clarity</em>, not premature
-              certainty.
+              A research program,
+              <br />
+              <em className="italic text-[var(--accent)]">not a finished instrument.</em>
             </h2>
           </div>
           <p className="lg:col-span-5 text-[14.5px] leading-relaxed text-[var(--ink-secondary)]">
-            Rather than promising fixed release dates or speculative performance
-            targets, GALFOLD tracks its trajectory across five explicit epistemic
-            stages — separating established astrophysics from open objectives.
+            GALFOLD distinguishes established projection geometry from data
+            foundations, exploratory implementation, and longer-term inference
+            objectives. The stages below are qualitative: scientific validation
+            must precede accuracy or performance claims.
           </p>
         </div>
 
-        {/* Tier filter rail */}
-        <div
-          className="mt-10 flex flex-wrap items-center gap-2 hairline-b pb-4"
-          role="tablist"
-          aria-label="Filter research horizon by epistemic tier"
-        >
-          <button
-            type="button"
-            role="tab"
-            aria-selected={filter === "all"}
-            onClick={() => setFilter("all")}
-            className="px-3 py-1.5 font-telemetry text-[10px] uppercase tracking-[0.15em] transition-colors cursor-pointer"
-            style={{
-              border: filter === "all" ? "1px solid var(--accent)" : "1px solid var(--rule)",
-              color: filter === "all" ? "var(--bg)" : "var(--ink-secondary)",
-              backgroundColor: filter === "all" ? "var(--accent)" : "transparent",
-            }}
-          >
-            All Stages ({HORIZON_ENTRIES.length})
-          </button>
-          {EPISTEMIC_TIERS.map((tier) => {
-            const active = filter === tier.id;
-            return (
-              <button
-                key={tier.id}
-                type="button"
-                role="tab"
-                aria-selected={active}
-                onClick={() => setFilter(tier.id)}
-                className="px-3 py-1.5 font-telemetry text-[10px] uppercase tracking-[0.15em] transition-colors cursor-pointer"
-                style={{
-                  border: active ? "1px solid var(--accent)" : "1px solid var(--rule)",
-                  color: active ? "var(--bg)" : "var(--ink-secondary)",
-                  backgroundColor: active ? "var(--accent)" : "transparent",
-                }}
-              >
-                {tier.code} · {tier.shortLabel}
-              </button>
-            );
-          })}
-        </div>
-
-        {/* Horizon ledger rows */}
-        <div className="divide-y divide-[var(--rule)]">
-          {visible.map((entry) => (
+        <div className="mt-12 divide-y divide-[var(--rule)]">
+          {HORIZON_ENTRIES.map((entry) => (
             <article
               key={entry.id}
               className="grid grid-cols-1 gap-6 py-9 lg:grid-cols-12 lg:gap-8"
@@ -100,7 +45,6 @@ export function ProgramSection() {
                 </span>
                 <EpistemicBadge tier={entry.tier} />
               </div>
-
               <div className="lg:col-span-5">
                 <h3 className="font-serif text-2xl leading-snug text-[var(--ink)] sm:text-[1.75rem]">
                   {entry.title}
@@ -109,10 +53,9 @@ export function ProgramSection() {
                   {entry.summary}
                 </p>
               </div>
-
               <div className="lg:col-span-4">
                 <div className="font-telemetry text-[9.5px] uppercase tracking-[0.15em] text-[var(--ink-muted)]">
-                  Focus Areas
+                  Focus areas
                 </div>
                 <ul className="mt-2.5 space-y-2 text-[13px] leading-relaxed text-[var(--ink-secondary)]">
                   {entry.deliverables.map((item) => (
@@ -130,31 +73,70 @@ export function ProgramSection() {
           ))}
         </div>
 
-        {/* Scientific Restraint Register — "What GALFOLD Does Not Yet Claim" */}
+        <div className="mt-16 reticle-frame hairline-box bg-[var(--surface)] p-6 sm:p-9">
+          <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
+            <div className="lg:col-span-4">
+              <div className="font-telemetry text-[10px] uppercase tracking-[0.18em] text-[var(--signal)]">
+                Simulation data foundation
+              </div>
+              <h3 className="mt-2 font-serif text-3xl leading-tight text-[var(--ink)]">
+                From a reference galaxy to a research dataset.
+              </h3>
+              <p className="mt-3 text-[13px] leading-relaxed text-[var(--ink-muted)]">
+                Simulation data expose intrinsic three-dimensional structures
+                that cannot be measured directly from a single projected image.
+              </p>
+            </div>
+            <div className="lg:col-span-8 space-y-4 text-[13.5px] leading-relaxed text-[var(--ink-secondary)]">
+              <p>
+                An initial canonical reference extraction has been prepared
+                from IllustrisTNG TNG50-1 at snapshot 99, with associated
+                volumetric fields for controlled projection work. This is a
+                concrete data foundation for developing and testing the
+                forward pipeline.
+              </p>
+              <p>
+                It is one reference target, not a representative galaxy
+                population, trained inference model, benchmark result, or
+                observational validation. Broader galaxy coverage, projection
+                diversity, held-out evaluation, and uncertainty calibration
+                remain open work.
+              </p>
+              <a
+                href="https://www.tng-project.org/data/"
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-2 font-telemetry text-[10px] uppercase tracking-[0.14em] text-[var(--accent)] hover:text-[var(--ink)]"
+              >
+                IllustrisTNG public data documentation ↗
+              </a>
+            </div>
+          </div>
+        </div>
+
         <div className="mt-16 reticle-frame hairline-box bg-[var(--surface)] p-6 sm:p-9">
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
             <div className="lg:col-span-4">
               <div className="font-telemetry text-[10px] uppercase tracking-[0.18em] text-[var(--dust)]">
-                Scientific Restraint Register
+                Scientific restraint register
               </div>
               <h3 className="mt-2 font-serif text-3xl leading-tight text-[var(--ink)]">
                 What GALFOLD does{" "}
                 <em className="italic text-[var(--ink-secondary)]">not</em> yet claim.
               </h3>
               <p className="mt-3 text-[13px] leading-relaxed text-[var(--ink-muted)]">
-                Credibility in computational astrophysics requires stating boundaries
-                with the same precision as ambitions.
+                Credibility requires stating the limits of current work with
+                the same precision as the long-term ambition.
               </p>
             </div>
-
             <ul className="lg:col-span-8 divide-y divide-[var(--rule)]">
-              {NON_CLAIMS.map((claim, idx) => (
+              {NON_CLAIMS.map((claim, index) => (
                 <li
                   key={claim}
                   className="flex items-start gap-4 py-3 first:pt-0 last:pb-0 text-[13.5px] leading-relaxed text-[var(--ink-secondary)]"
                 >
                   <span className="font-telemetry text-[10px] text-[var(--ink-muted)] pt-1">
-                    0{idx + 1}
+                    {String(index + 1).padStart(2, "0")}
                   </span>
                   <span>{claim}</span>
                 </li>
