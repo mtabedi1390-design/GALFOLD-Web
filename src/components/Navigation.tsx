@@ -52,8 +52,8 @@ export function Navigation({
           >
             <GalfoldLockup
               polarity={polarity}
-              width={122}
-              className="block h-auto w-[122px] shrink-0 transition-opacity duration-300 group-hover:opacity-80"
+              width={108}
+              className="block h-auto w-[108px] shrink-0 transition-[opacity,transform] duration-500 group-hover:-translate-y-px group-hover:scale-[1.025] group-hover:opacity-85"
             />
           </a>
 
