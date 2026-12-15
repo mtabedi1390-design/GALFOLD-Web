@@ -105,6 +105,7 @@ export function GalfoldDisplayWordmark({
       ? "none"
       : "opacity 980ms cubic-bezier(0.16,1,0.3,1) 50ms, transform 1280ms cubic-bezier(0.16,1,0.3,1) 50ms, filter 1100ms ease 50ms",
     willChange: "transform, opacity, filter",
+    transformStyle: "preserve-3d",
   };
 
   const foldEntrance: CSSProperties = {
@@ -117,6 +118,7 @@ export function GalfoldDisplayWordmark({
       ? "none"
       : "opacity 1040ms cubic-bezier(0.16,1,0.3,1) 135ms, transform 1320ms cubic-bezier(0.16,1,0.3,1) 135ms, filter 1150ms ease 135ms",
     willChange: "transform, opacity, filter",
+    transformStyle: "preserve-3d",
   };
 
   const galHinge: CSSProperties = {
