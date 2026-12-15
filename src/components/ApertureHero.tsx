@@ -64,8 +64,10 @@ export function ApertureHero({
   }, [onScrollProgress]);
 
   const phase = fold < 0.34 ? 0 : fold < 0.74 ? 1 : 2;
-  const wordmarkOpacity = Math.max(0.08, 1 - fold * 0.92);
-  const wordmarkLift = -fold * 52;
+  // Keep the title legible while it unfolds; the former 8% floor made
+  // the 3D motion almost disappear at the end of the hero sequence.
+  const wordmarkOpacity = 1 - fold * 0.24;
+  const wordmarkLift = -fold * 30;
 
   return (
     <section
