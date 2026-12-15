@@ -88,7 +88,7 @@ export function GalfoldDisplayWordmark({
   const t = reducedMotion ? 1 : Math.max(0, Math.min(1, reveal));
   const f = reducedMotion ? 0 : Math.max(0, Math.min(1, fold));
 
-  const entranceDistance = 56 * (1 - t);
+  const entranceDistanceVw = 2.8 * (1 - t);
   const focusBlur = 8 * (1 - t);
   const hingeDegrees = f * 25;
   const separation = f * 22;
@@ -100,7 +100,7 @@ export function GalfoldDisplayWordmark({
     filter: focusBlur > 0.05 ? `blur(${focusBlur.toFixed(2)}px)` : undefined,
     transform: reducedMotion
       ? "none"
-      : `translate3d(-${entranceDistance}px, 0, 0) scale(${0.965 + t * 0.035})`,
+      : `translate3d(-${entranceDistanceVw}vw, 0, 0) scale(${0.965 + t * 0.035})`,
     transition: reducedMotion
       ? "none"
       : "opacity 980ms cubic-bezier(0.16,1,0.3,1) 50ms, transform 1280ms cubic-bezier(0.16,1,0.3,1) 50ms, filter 1100ms ease 50ms",
@@ -113,7 +113,7 @@ export function GalfoldDisplayWordmark({
     filter: focusBlur > 0.05 ? `blur(${focusBlur.toFixed(2)}px)` : undefined,
     transform: reducedMotion
       ? "none"
-      : `translate3d(${entranceDistance}px, 0, 0) scale(${0.965 + t * 0.035})`,
+      : `translate3d(${entranceDistanceVw}vw, 0, 0) scale(${0.965 + t * 0.035})`,
     transition: reducedMotion
       ? "none"
       : "opacity 1040ms cubic-bezier(0.16,1,0.3,1) 135ms, transform 1320ms cubic-bezier(0.16,1,0.3,1) 135ms, filter 1150ms ease 135ms",
