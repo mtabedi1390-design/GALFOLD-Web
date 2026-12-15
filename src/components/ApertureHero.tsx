@@ -110,6 +110,61 @@ export function ApertureHero({
           }}
         />
 
+        {/* Sunrise spilling from the lower-right edge of the wordmark.
+            Broad, feathered beams illuminate the page rather than duplicating the letters. */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-[1] overflow-hidden"
+        >
+          <div
+            className="absolute inset-0"
+            style={{
+              opacity: (0.48 + fold * 0.42) * (reducedMotion ? 0.7 : 1),
+              background: `
+                radial-gradient(ellipse 54vw 42vh at calc(50% + min(44vw, 395px)) 31%,
+                  rgba(255, 220, 166, 0.18) 0%,
+                  rgba(236, 174, 103, 0.105) 18%,
+                  rgba(210, 139, 72, 0.045) 43%,
+                  transparent 74%),
+                conic-gradient(from 116deg at calc(50% + min(44vw, 395px)) 31%,
+                  transparent 0deg,
+                  rgba(245, 190, 116, 0.018) 5deg,
+                  rgba(245, 190, 116, 0.075) 21deg,
+                  rgba(245, 190, 116, 0.025) 38deg,
+                  transparent 55deg 360deg),
+                conic-gradient(from 130deg at calc(50% + min(44vw, 395px)) 31%,
+                  transparent 0deg,
+                  rgba(255, 230, 188, 0.12) 3deg,
+                  rgba(255, 220, 166, 0.035) 9deg,
+                  transparent 19deg 360deg),
+                radial-gradient(ellipse 74vw 58vh at calc(50% + min(50vw, 455px)) 70%,
+                  rgba(201, 130, 73, 0.035) 0%,
+                  transparent 76%)
+              `,
+              filter: `blur(${18 + fold * 10}px)`,
+              mixBlendMode: polarity === "positive" ? "screen" : "normal",
+              transform: `scale(${1 + fold * 0.035})`,
+              transition: reducedMotion
+                ? "none"
+                : "opacity 900ms cubic-bezier(0.16,1,0.3,1), transform 1200ms cubic-bezier(0.16,1,0.3,1), filter 1200ms ease",
+            }}
+          />
+          <div
+            className="absolute h-20 w-20 -translate-x-1/2 -translate-y-1/2 rounded-full"
+            style={{
+              left: "calc(50% + min(44vw, 395px))",
+              top: "31%",
+              opacity: (0.36 + fold * 0.5) * (reducedMotion ? 0.72 : 1),
+              background:
+                "radial-gradient(circle, rgba(255,246,220,0.58) 0%, rgba(255,207,139,0.23) 22%, rgba(225,151,82,0.075) 46%, transparent 72%)",
+              filter: "blur(5px)",
+              mixBlendMode: polarity === "positive" ? "screen" : "normal",
+              transition: reducedMotion ? "none" : "opacity 850ms ease",
+            }}
+          />
+        </div>
+
+
         {/* Upper hairline metadata — single quiet line */}
         <div className="relative z-10 mx-auto flex w-full max-w-[1440px] items-center justify-between pt-2 font-telemetry text-[10px] uppercase tracking-[0.18em] text-[var(--ink-muted)]">
           <span>00 · APERTURE</span>
