@@ -198,7 +198,7 @@ export function ApertureHero({
                   aria-label="Unfold line-of-sight z-axis between 2D plate and 3D volume. Press F to toggle between 2D and 3D."
                   aria-keyshortcuts="F"
                   title="Drag to unfold · Press F to toggle 2D / 3D"
-                  onChange={(e) => onManualFoldChange(parseFloat(e.target.value))
+                  onChange={(e) => onManualFoldChange(parseFloat(e.target.value))}
                   className="optical-slider"
                 />
               </div>
