@@ -25,11 +25,10 @@ interface AtlasSectionProps {
   onApertureShift: (sx: number, sy: number) => void;
 }
 
-const PRESETS: { id: CameraPreset; label: string }[] = [
-  { id: "sky", label: "Sky 2D" },
-  { id: "oblique", label: "Oblique" },
-  { id: "side", label: "Side z_los" },
-  { id: "polar", label: "High" },
+const PRESETS: { id: CameraPreset; label: string; explanation: string }[] = [
+  { id: "sky", label: "Sky plane", explanation: "A projected two-dimensional view." },
+  { id: "oblique", label: "Oblique", explanation: "An inclined view that reveals thickness and depth." },
+  { id: "side", label: "Side view", explanation: "A view along the depth axis." },
 ];
 
 export function AtlasSection({
@@ -47,21 +46,20 @@ export function AtlasSection({
   });
 
   const activePlate =
-    ATLAS_PLATES.find((p) => p.id === controls.plateId) ?? ATLAS_PLATES[0];
+    ATLAS_PLATES.find((plate) => plate.id === controls.plateId) ?? ATLAS_PLATES[0];
 
-  // Track the true unobstructed inner glass opening so the 3D galaxy centers cleanly between bars
   useEffect(() => {
     const update = () => {
-      const el = glassRef.current;
-      if (!el) return;
-      const r = el.getBoundingClientRect();
-      const vw = window.innerWidth || 1;
-      const vh = window.innerHeight || 1;
-      const cx = (r.left + r.width / 2) / vw - 0.5;
-      const cy = (r.top + r.height / 2) / vh - 0.5;
+      const element = glassRef.current;
+      if (!element) return;
+      const rect = element.getBoundingClientRect();
+      const width = window.innerWidth || 1;
+      const height = window.innerHeight || 1;
+      const centerX = (rect.left + rect.width / 2) / width - 0.5;
+      const centerY = (rect.top + rect.height / 2) / height - 0.5;
       onApertureShift(
-        Math.max(-0.36, Math.min(0.36, cx)),
-        Math.max(-0.32, Math.min(0.32, cy))
+        Math.max(-0.36, Math.min(0.36, centerX)),
+        Math.max(-0.32, Math.min(0.32, centerY))
       );
     };
     update();
@@ -73,13 +71,25 @@ export function AtlasSection({
     };
   }, [onApertureShift]);
 
+  const choosePreset = (preset: CameraPreset) => {
+    onResetOrbit();
+    onChange({
+      preset,
+      fold: preset === "sky" ? 0 : 0.92,
+      uncertainty: 0.08,
+      sliceActive: false,
+      sliceZ: 0,
+      showRays: preset !== "sky",
+      showGhost: true,
+    });
+  };
+
   return (
     <section
       id="atlas"
       className="relative z-10 py-28 sm:py-36"
       aria-labelledby="atlas-heading"
     >
-      {/* Top & bottom soft gradient edges only; keep center transparent for the open optical aperture */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 top-0 h-28"
@@ -99,12 +109,11 @@ export function AtlasSection({
 
       <div className="relative mx-auto max-w-[1400px] px-5 sm:px-8 lg:px-14 xl:pl-24">
         <div className="flex flex-wrap items-center justify-between gap-3 hairline-t pt-5 font-telemetry text-[10px] uppercase tracking-[0.18em] text-[var(--ink-muted)]">
-          <span>03 · ATLAS — SYNTHETIC MORPHOLOGY PLATES</span>
+          <span>03 · MORPHOLOGY ATLAS</span>
           <EpistemicBadge tier="foundation" />
         </div>
 
         <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
-          {/* Left column: Archival plate catalogue & dossier */}
           <div
             className="order-2 lg:order-1 lg:col-span-5 hairline-box p-5 sm:p-6"
             style={{
@@ -117,21 +126,20 @@ export function AtlasSection({
               id="atlas-heading"
               className="font-display text-[clamp(2.1rem,3.6vw,3.2rem)] leading-[1.02] text-[var(--ink)]"
             >
-              A specimen atlas of{" "}
-              <em className="italic text-[var(--accent)]">folded</em> forms.
+              A morphology atlas of{" "}
+              <em className="italic text-[var(--accent)]">possible forms.</em>
             </h2>
             <p className="mt-3 text-[13.5px] leading-relaxed text-[var(--ink-secondary)]">
-              Six procedural 3D archetypes representing distinct deprojection regimes.
-              Select a plate to morph the live optical chamber, inspect its hidden
-              depth, and sweep a tomographic slice along{" "}
-              <span className="font-mono text-[11.5px] text-[var(--ink)]">z_los</span>.
+              Galaxies do not share one geometry. Disks, spheroids, bars, warps,
+              and tidal structures can project into overlapping two-dimensional
+              appearances. Select a specimen to see how its illustrative
+              three-dimensional geometry changes with viewing direction.
             </p>
 
-            {/* Specimen index */}
             <div
               className="mt-6 divide-y divide-[var(--rule)] hairline-t hairline-b"
               role="listbox"
-              aria-label="Synthetic galaxy morphology plates"
+              aria-label="Illustrative galaxy morphology"
             >
               {ATLAS_PLATES.map((plate) => {
                 const active = plate.id === controls.plateId;
@@ -150,8 +158,8 @@ export function AtlasSection({
                     }}
                   >
                     <PlateThumb id={plate.id} active={active} />
-                    <div className="min-w-0 flex-1">
-                      <div className="flex items-baseline justify-between gap-2">
+                    <span className="min-w-0 flex-1">
+                      <span className="flex items-baseline justify-between gap-2">
                         <span
                           className="font-telemetry text-[10px] uppercase tracking-[0.14em]"
                           style={{
@@ -163,115 +171,118 @@ export function AtlasSection({
                         <span className="font-telemetry text-[9.5px] text-[var(--ink-muted)]">
                           i={plate.inclinationDeg}°
                         </span>
-                      </div>
-                      <div
-                        className="mt-0.5 truncate font-serif text-lg leading-tight"
+                      </span>
+                      <span
+                        className="mt-0.5 block truncate font-serif text-lg leading-tight"
                         style={{
                           color: active ? "var(--ink)" : "var(--ink-secondary)",
                         }}
                       >
                         {plate.title}
-                      </div>
-                    </div>
+                      </span>
+                    </span>
                   </button>
                 );
               })}
             </div>
 
-            {/* Active specimen dossier */}
             <div className="mt-6 space-y-4">
               <div className="flex flex-wrap items-baseline justify-between gap-2">
                 <span className="font-telemetry text-[10px] uppercase tracking-[0.16em] text-[var(--accent)]">
-                  {activePlate.catalog} · Dossier
+                  {activePlate.catalog} · Selected morphology
                 </span>
                 <span className="font-telemetry text-[9.5px] text-[var(--ink-muted)]">
                   {activePlate.axisRatioLabel}
                 </span>
               </div>
-
               <p className="text-[13.5px] leading-relaxed text-[var(--ink)]">
                 {activePlate.summary}
               </p>
-
               <div className="grid grid-cols-1 gap-3 hairline-t pt-3.5 text-[12.5px] leading-relaxed">
-                <div>
+                <p>
                   <span className="font-telemetry text-[9.5px] uppercase tracking-[0.14em] text-[var(--ink-muted)]">
                     Hidden in 2D ·{" "}
                   </span>
                   <span className="text-[var(--ink-secondary)]">
                     {activePlate.hiddenFeature}
                   </span>
-                </div>
-                <div>
+                </p>
+                <p>
                   <span className="font-telemetry text-[9.5px] uppercase tracking-[0.14em] text-[var(--signal)]">
-                    Inference Challenge ·{" "}
+                    Inference challenge ·{" "}
                   </span>
                   <span className="text-[var(--ink-secondary)]">
                     {activePlate.inferenceChallenge}
                   </span>
-                </div>
+                </p>
               </div>
-
               <div className="hairline-t pt-3 font-telemetry text-[9px] uppercase tracking-[0.13em] text-[var(--ink-muted)]">
-                {activePlate.scaleNote} · Procedural illustration, not GALFOLD output
+                {activePlate.scaleNote} · Procedural illustration, not model output
               </div>
             </div>
           </div>
 
-          {/* Right column: Sticky Open Optical Aperture framing the live WebGL stage */}
           <div className="order-1 lg:order-2 lg:col-span-7 lg:sticky lg:top-24">
-            {/* Compact mobile plate quick-selector so morphs are visible without scrolling */}
-            <div className="mb-3 flex items-center gap-1.5 overflow-x-auto pb-1 lg:hidden">
-              {ATLAS_PLATES.map((p) => {
-                const active = p.id === controls.plateId;
-                return (
-                  <button
-                    key={p.id}
-                    type="button"
-                    onClick={() => onChange({ plateId: p.id })}
-                    className="shrink-0 px-2.5 py-1 font-telemetry text-[9.5px] uppercase tracking-[0.12em] cursor-pointer"
-                    style={{
-                      border: active ? "1px solid var(--accent)" : "1px solid var(--rule)",
-                      backgroundColor: active ? "var(--accent)" : "var(--surface-veil)",
-                      color: active ? "var(--bg)" : "var(--ink-secondary)",
-                    }}
-                  >
-                    {p.catalog}
-                  </button>
-                );
-              })}
+            <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+              <div className="font-telemetry text-[9.5px] uppercase tracking-[0.14em] text-[var(--ink-muted)]">
+                Viewing geometry
+              </div>
+              <div className="flex flex-wrap gap-1.5">
+                {PRESETS.map((preset) => {
+                  const active = controls.preset === preset.id;
+                  return (
+                    <button
+                      key={preset.id}
+                      type="button"
+                      onClick={() => choosePreset(preset.id)}
+                      aria-pressed={active}
+                      className="border px-3 py-1.5 font-telemetry text-[9.5px] uppercase tracking-[0.12em] transition-colors"
+                      style={{
+                        color: active ? "var(--bg)" : "var(--ink-secondary)",
+                        backgroundColor: active ? "var(--accent)" : "var(--surface-veil)",
+                        borderColor: active ? "var(--accent)" : "var(--rule)",
+                      }}
+                    >
+                      {preset.label}
+                    </button>
+                  );
+                })}
+              </div>
             </div>
+
             <div
-              className="reticle-frame hairline-box relative flex h-[58vh] min-h-[400px] flex-col justify-between overflow-hidden sm:h-[68vh] lg:h-[78vh]"
-              onPointerDown={(e) => {
-                const tag = (e.target as HTMLElement).closest("input, button");
-                if (tag) return;
-                dragRef.current = { active: true, x: e.clientX, y: e.clientY };
+              className="reticle-frame hairline-box relative flex h-[54vh] min-h-[380px] flex-col justify-between overflow-hidden sm:h-[64vh] lg:h-[76vh]"
+              onPointerDown={(event) => {
+                if ((event.target as HTMLElement).closest("button, input, a")) return;
+                dragRef.current = {
+                  active: true,
+                  x: event.clientX,
+                  y: event.clientY,
+                };
+                (event.currentTarget as HTMLElement).setPointerCapture(event.pointerId);
               }}
-              onPointerMove={(e) => {
+              onPointerMove={(event) => {
                 if (!dragRef.current.active) return;
-                const dx = e.clientX - dragRef.current.x;
-                const dy = e.clientY - dragRef.current.y;
-                dragRef.current.x = e.clientX;
-                dragRef.current.y = e.clientY;
+                const dx = event.clientX - dragRef.current.x;
+                const dy = event.clientY - dragRef.current.y;
+                dragRef.current.x = event.clientX;
+                dragRef.current.y = event.clientY;
                 onOrbitDrag(dx, dy);
               }}
               onPointerUp={() => {
                 dragRef.current.active = false;
               }}
-              onPointerLeave={() => {
+              onPointerCancel={() => {
                 dragRef.current.active = false;
               }}
-              style={{ cursor: "grab" }}
-              aria-label={`Interactive 3D optical viewport displaying ${activePlate.title}. Drag to orbit.`}
+              style={{ cursor: "grab", touchAction: "pan-y" }}
+              aria-label={"3D procedural illustration of " + activePlate.title + ". Drag to rotate the view."}
             >
-              {/* Top aperture readout & camera presets */}
               <div
-                className="flex flex-wrap items-center justify-between gap-2 px-4 py-3 hairline-b"
+                className="flex items-center justify-between gap-3 border-b px-4 py-3"
                 style={{
                   backgroundColor: "rgba(var(--bg-rgb), 0.56)",
-                  backdropFilter: "blur(8px)",
-                  WebkitBackdropFilter: "blur(8px)",
+                  borderColor: "var(--rule)",
                 }}
               >
                 <div className="font-telemetry text-[10px] uppercase tracking-[0.15em] text-[var(--ink)]">
@@ -279,172 +290,39 @@ export function AtlasSection({
                   <span className="mx-2 text-[var(--ink-muted)]">/</span>
                   <span>{activePlate.degeneracyClass}</span>
                 </div>
-
-                <div className="flex items-center gap-1">
-                  {PRESETS.map((pr) => {
-                    const active = controls.preset === pr.id;
-                    return (
-                      <button
-                        key={pr.id}
-                        type="button"
-                        onClick={() => {
-                          onResetOrbit();
-                          onChange({
-                            preset: pr.id,
-                            fold: pr.id === "sky" ? 0 : Math.max(controls.fold, 0.92),
-                          });
-                        }}
-                        className="px-2 py-1 font-telemetry text-[9.5px] uppercase tracking-[0.12em] transition-colors cursor-pointer"
-                        style={{
-                          color: active ? "var(--bg)" : "var(--ink-secondary)",
-                          backgroundColor: active ? "var(--accent)" : "transparent",
-                          border: active ? "1px solid var(--accent)" : "1px solid var(--rule)",
-                        }}
-                      >
-                        {pr.label}
-                      </button>
-                    );
-                  })}
-                  <button
-                    type="button"
-                    onClick={onResetOrbit}
-                    title="Reset orbit drag"
-                    aria-label="Reset camera orbit"
-                    className="ml-1 p-1 text-[var(--ink-muted)] hover:text-[var(--accent)] cursor-pointer"
-                  >
-                    <RotateCcw size={12} strokeWidth={1.5} />
-                  </button>
-                </div>
+                <button
+                  type="button"
+                  onClick={onResetOrbit}
+                  title="Reset view"
+                  aria-label="Reset 3D view"
+                  className="inline-flex items-center gap-2 font-telemetry text-[9px] uppercase tracking-[0.12em] text-[var(--ink-muted)] hover:text-[var(--accent)]"
+                >
+                  <RotateCcw size={12} strokeWidth={1.5} />
+                  Reset view
+                </button>
               </div>
 
-              {/* Unobstructed glass opening measured for exact optical-axis centering */}
               <div
                 ref={glassRef}
-                className="pointer-events-none relative flex flex-1 items-end justify-center pb-2"
+                className="pointer-events-none relative flex flex-1 items-end justify-center pb-4"
               >
-                <span className="font-telemetry text-[9px] uppercase tracking-[0.18em] text-[var(--ink-muted)] opacity-75">
-                  Drag aperture to orbit · Procedural 3D tracers
-                </span>
+                <div className="mx-4 max-w-md text-center font-telemetry text-[9px] uppercase tracking-[0.16em] text-[var(--ink-muted)]">
+                  Drag to rotate · Procedural 3D tracers · Not observational data
+                </div>
               </div>
 
-              {/* Bottom instrument control deck */}
               <div
-                className="grid grid-cols-1 gap-4 px-4 py-3.5 hairline-t sm:grid-cols-3"
+                className="border-t px-4 py-4"
                 style={{
                   backgroundColor: "rgba(var(--bg-rgb), 0.72)",
-                  backdropFilter: "blur(10px)",
-                  WebkitBackdropFilter: "blur(10px)",
+                  borderColor: "var(--rule)",
                 }}
               >
-                <label className="block">
-                  <div className="flex justify-between font-telemetry text-[9.5px] uppercase tracking-[0.12em] text-[var(--ink-muted)]">
-                    <span>Fold z_los</span>
-                    <span className="text-[var(--accent)]">{controls.fold.toFixed(2)}</span>
-                  </div>
-                  <input
-                    type="range"
-                    min={0}
-                    max={1}
-                    step={0.01}
-                    value={controls.fold}
-                    onChange={(e) => onChange({ fold: parseFloat(e.target.value) })}
-                    className="optical-slider mt-0.5"
-                  />
-                </label>
-
-                <label className="block">
-                  <div className="flex justify-between font-telemetry text-[9.5px] uppercase tracking-[0.12em] text-[var(--ink-muted)]">
-                    <span>Posterior σ_z</span>
-                    <span className="text-[var(--signal)]">
-                      {controls.uncertainty.toFixed(2)}
-                    </span>
-                  </div>
-                  <input
-                    type="range"
-                    min={0}
-                    max={1}
-                    step={0.01}
-                    value={controls.uncertainty}
-                    onChange={(e) =>
-                      onChange({
-                        uncertainty: parseFloat(e.target.value),
-                        fold: Math.max(controls.fold, 0.75),
-                      })
-                    }
-                    className="optical-slider signal-slider mt-0.5"
-                  />
-                </label>
-
-                <label className="block">
-                  <div className="flex justify-between font-telemetry text-[9.5px] uppercase tracking-[0.12em] text-[var(--ink-muted)]">
-                    <span>Slice z₀</span>
-                    <span className="text-[var(--ink)]">
-                      {controls.sliceActive
-                        ? `${controls.sliceZ >= 0 ? "+" : ""}${controls.sliceZ.toFixed(1)}`
-                        : "OFF"}
-                    </span>
-                  </div>
-                  <input
-                    type="range"
-                    min={-3.2}
-                    max={3.2}
-                    step={0.05}
-                    value={controls.sliceZ}
-                    onChange={(e) =>
-                      onChange({
-                        sliceActive: true,
-                        sliceZ: parseFloat(e.target.value),
-                        fold: Math.max(controls.fold, 0.85),
-                      })
-                    }
-                    className="optical-slider mt-0.5"
-                  />
-                </label>
-
-                <div className="sm:col-span-3 flex flex-wrap items-center justify-between gap-3 pt-0.5 font-telemetry text-[9.5px] uppercase tracking-[0.14em]">
-                  <div className="flex flex-wrap items-center gap-4">
-                    <button
-                      type="button"
-                      onClick={() => onChange({ showRays: !controls.showRays })}
-                      className="cursor-pointer transition-colors"
-                      style={{
-                        color: controls.showRays ? "var(--accent)" : "var(--ink-muted)",
-                      }}
-                    >
-                      [{controls.showRays ? "×" : " "}] Projection Rays
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => onChange({ showGhost: !controls.showGhost })}
-                      className="cursor-pointer transition-colors"
-                      style={{
-                        color: controls.showGhost ? "var(--accent)" : "var(--ink-muted)",
-                      }}
-                    >
-                      [{controls.showGhost ? "×" : " "}] 2D Ghost Plate
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() =>
-                        onChange({
-                          sliceActive: !controls.sliceActive,
-                          fold: !controls.sliceActive
-                            ? Math.max(controls.fold, 0.85)
-                            : controls.fold,
-                        })
-                      }
-                      className="cursor-pointer transition-colors"
-                      style={{
-                        color: controls.sliceActive ? "var(--accent)" : "var(--ink-muted)",
-                      }}
-                    >
-                      [{controls.sliceActive ? "×" : " "}] Tomography
-                    </button>
-                  </div>
-                  <span className="text-[var(--ink-muted)]">
-                    σ_z = illustrative dispersion
-                  </span>
-                </div>
+                <p className="text-[12.5px] leading-relaxed text-[var(--ink-secondary)]">
+                  {PRESETS.find((preset) => preset.id === controls.preset)?.explanation}
+                  {" "}The geometry is a teaching illustration, not a synthetic
+                  observation or trained reconstruction.
+                </p>
               </div>
             </div>
           </div>
