@@ -9,7 +9,6 @@ interface MarkProps {
   polarity?: Polarity;
 }
 
-/** Compact emblem retained for places that use the mark on its own. */
 const markSrc = (polarity: Polarity) =>
   polarity === "positive"
     ? "/brand/galfold_mark_white.svg"
@@ -39,11 +38,7 @@ interface LockupProps {
   className?: string;
 }
 
-/**
- * The small corner lockup uses the complete supplied brand artwork:
- * lettering, analytical star, and descriptor. The large hero title below
- * deliberately uses only the seven letterforms.
- */
+/** Full official artwork is reserved for the compact corner lockup. */
 export function GalfoldLockup({
   polarity,
   width = 132,
@@ -70,18 +65,19 @@ export function GalfoldLockup({
 interface DisplayWordmarkProps {
   /** 0 = flat 2D focal plane, 1 = unfolded 3D depth */
   fold: number;
-  /** 0..1 initial mount focus reveal */
+  /** 0..1 initial mount reveal */
   reveal: number;
   polarity: Polarity;
   reducedMotion?: boolean;
 }
 
 /**
- * The monumental title follows the original kinetic behavior:
- * it resolves from a soft, blurred focus, then GAL and FOLD hinge around
- * their shared optical crease as the fold axis moves from 2D to 3D.
- * Only the seven letterforms are inside these SVG viewBoxes; the star and
- * descriptor remain exclusive to the small corner lockup.
+ * Large hero title: only the seven letterforms from the supplied vector.
+ *
+ * Entrance and scientific unfolding are deliberately separate:
+ * - entrance wrappers use a proper eased transition from opposite sides;
+ * - inner SVGs hinge around the real GAL | FOLD seam as fold changes;
+ * - a restrained flat echo appears behind the lettering as depth opens.
  */
 export function GalfoldDisplayWordmark({
   fold,
@@ -90,31 +86,53 @@ export function GalfoldDisplayWordmark({
   reducedMotion = false,
 }: DisplayWordmarkProps) {
   const t = reducedMotion ? 1 : Math.max(0, Math.min(1, reveal));
-  const hingeDeg = reducedMotion ? 0 : fold * 22;
-  const splitPx = reducedMotion ? 0 : fold * 14;
-  const echoOffset = reducedMotion ? 0 : fold * 18;
-  const echoOpacity = reducedMotion
-    ? 0
-    : Math.min(0.28, fold * 0.34) * t;
-  const focusBlur = reducedMotion ? 0 : (1 - t) * 8;
-  const focusSpread = reducedMotion ? 0 : (1 - t) * 18;
+  const f = reducedMotion ? 0 : Math.max(0, Math.min(1, fold));
 
-  const galStyle: CSSProperties = {
-    transformOrigin: "right center",
+  const entranceDistance = 56 * (1 - t);
+  const focusBlur = 8 * (1 - t);
+  const hingeDegrees = f * 25;
+  const separation = f * 22;
+  const echoOffset = f * 15;
+  const echoOpacity = reducedMotion ? 0 : f * 0.22 * t;
+
+  const galEntrance: CSSProperties = {
+    opacity: t,
+    filter: focusBlur > 0.05 ? `blur(${focusBlur.toFixed(2)}px)` : undefined,
     transform: reducedMotion
       ? "none"
-      : `translate3d(-${splitPx + focusSpread}px, 0, 0) rotateY(${hingeDeg}deg)`,
-    backfaceVisibility: "hidden",
-    willChange: "transform",
+      : `translate3d(-${entranceDistance}px, 0, 0) scale(${0.965 + t * 0.035})`,
+    transition: reducedMotion
+      ? "none"
+      : "opacity 980ms cubic-bezier(0.16,1,0.3,1) 50ms, transform 1280ms cubic-bezier(0.16,1,0.3,1) 50ms, filter 1100ms ease 50ms",
+    willChange: "transform, opacity, filter",
   };
 
-  const foldStyle: CSSProperties = {
-    transformOrigin: "left center",
+  const foldEntrance: CSSProperties = {
+    opacity: t,
+    filter: focusBlur > 0.05 ? `blur(${focusBlur.toFixed(2)}px)` : undefined,
     transform: reducedMotion
       ? "none"
-      : `translate3d(${splitPx + focusSpread}px, 0, 0) rotateY(-${hingeDeg}deg)`,
+      : `translate3d(${entranceDistance}px, 0, 0) scale(${0.965 + t * 0.035})`,
+    transition: reducedMotion
+      ? "none"
+      : "opacity 1040ms cubic-bezier(0.16,1,0.3,1) 135ms, transform 1320ms cubic-bezier(0.16,1,0.3,1) 135ms, filter 1150ms ease 135ms",
+    willChange: "transform, opacity, filter",
+  };
+
+  const galHinge: CSSProperties = {
+    transformOrigin: "100% 50%",
+    transform: reducedMotion
+      ? "none"
+      : `translate3d(-${separation}px, 0, 0) rotateY(${hingeDegrees}deg)`,
     backfaceVisibility: "hidden",
-    willChange: "transform",
+  };
+
+  const foldHinge: CSSProperties = {
+    transformOrigin: "0% 50%",
+    transform: reducedMotion
+      ? "none"
+      : `translate3d(${separation}px, 0, 0) rotateY(-${hingeDegrees}deg)`,
+    backfaceVisibility: "hidden",
   };
 
   return (
@@ -123,23 +141,21 @@ export function GalfoldDisplayWordmark({
       style={{
         width: "min(88vw, 790px)",
         aspectRatio: "2380 / 450",
-        perspective: "1100px",
-        opacity: t,
-        filter:
-          focusBlur > 0.05 ? `blur(${focusBlur.toFixed(2)}px)` : undefined,
-        transition:
-          "opacity 900ms cubic-bezier(0.22,1,0.36,1), filter 900ms cubic-bezier(0.22,1,0.36,1)",
+        perspective: "1250px",
+        perspectiveOrigin: "50% 50%",
       }}
       data-polarity={polarity}
+      data-fold={f.toFixed(3)}
+      data-reveal={t.toFixed(3)}
     >
-      {/* Flat 2D echo remains behind the hinged lettering as depth opens. */}
+      {/* The faint 2D projection stays behind the hinged 3D lettering. */}
       <svg
         viewBox="90 100 2380 450"
         className="pointer-events-none absolute inset-0 h-full w-full"
         style={{
           color: "var(--accent)",
           opacity: echoOpacity,
-          transform: `translate3d(0, ${echoOffset}px, -40px) scaleY(${1 - fold * 0.18})`,
+          transform: `translate3d(0, ${echoOffset}px, -32px) scaleY(${1 - f * 0.12})`,
         }}
         aria-hidden="true"
         focusable="false"
@@ -149,37 +165,48 @@ export function GalfoldDisplayWordmark({
 
       <h1
         className="relative m-0 flex h-full w-full items-center"
+        style={{ transformStyle: "preserve-3d" }}
         aria-label="GALFOLD"
       >
-        <svg
-          viewBox="90 100 1060 450"
-          className="block h-full w-[44.54%] shrink-0 overflow-visible"
-          style={galStyle}
-          aria-hidden="true"
-          focusable="false"
+        <div
+          className="relative block h-full w-[44.54%] shrink-0"
+          style={galEntrance}
         >
-          <path d={GALFOLD_V4_WORD_PATH} fill="var(--ink)" />
-        </svg>
+          <svg
+            viewBox="90 100 1060 450"
+            className="block h-full w-full overflow-visible"
+            style={galHinge}
+            aria-hidden="true"
+            focusable="false"
+          >
+            <path d={GALFOLD_V4_WORD_PATH} fill="var(--ink)" />
+          </svg>
+        </div>
 
-        <svg
-          viewBox="1140 100 1320 450"
-          className="block h-full w-[55.46%] shrink-0 overflow-visible"
-          style={foldStyle}
-          aria-hidden="true"
-          focusable="false"
+        <div
+          className="relative block h-full w-[55.46%] shrink-0"
+          style={foldEntrance}
         >
-          <path d={GALFOLD_V4_WORD_PATH} fill="var(--ink)" />
-        </svg>
+          <svg
+            viewBox="1140 100 1320 450"
+            className="block h-full w-full overflow-visible"
+            style={foldHinge}
+            aria-hidden="true"
+            focusable="false"
+          >
+            <path d={GALFOLD_V4_WORD_PATH} fill="var(--ink)" />
+          </svg>
+        </div>
 
-        {/* Shared optical crease, matching the original fold-axis treatment. */}
+        {/* The fold crease stays fixed at the true split between GAL and FOLD. */}
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute left-[44.12%] top-0 bottom-0 w-px"
+          className="pointer-events-none absolute left-[44.54%] top-0 bottom-0 w-px"
           style={{
             background:
               "linear-gradient(180deg, transparent 0%, var(--accent) 24%, var(--accent) 76%, transparent 100%)",
-            opacity: 0.32 + fold * 0.62,
-            transform: `scaleY(${0.76 + fold * 0.36})`,
+            opacity: 0.22 + f * 0.68,
+            transform: `scaleY(${0.72 + f * 0.38})`,
           }}
         />
       </h1>
