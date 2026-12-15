@@ -38,10 +38,11 @@ export function ApertureHero({
       setReveal(1);
       return;
     }
-    const id = requestAnimationFrame(() => {
-      setTimeout(() => setReveal(1), 80);
-    });
-    return () => cancelAnimationFrame(id);
+
+    // Let the initial hidden state paint once so the entrance transitions
+    // always run after hydration (including React StrictMode remounts).
+    const frame = requestAnimationFrame(() => setReveal(1));
+    return () => cancelAnimationFrame(frame);
   }, [reducedMotion]);
 
   useEffect(() => {
