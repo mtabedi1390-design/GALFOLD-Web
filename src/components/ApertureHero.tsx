@@ -138,24 +138,6 @@ export function ApertureHero({
             }}
           />
           <GalfoldDisplayWordmark fold={fold} reveal={reveal} polarity={polarity} reducedMotion={reducedMotion} />
-          <p
-            className="mt-3 max-w-xl font-serif text-xl italic leading-snug text-[var(--ink)] sm:text-2xl"
-            style={{
-              opacity: reveal * Math.max(0, 1 - fold * 1.65),
-              transition: "opacity 700ms ease",
-            }}
-          >
-            Every galaxy we observe has lost a dimension.
-          </p>
-          <p
-            className="mt-2 max-w-md text-[12.5px] leading-relaxed text-[var(--ink-secondary)] sm:text-[13.5px]"
-            style={{
-              opacity: reveal * Math.max(0, 1 - fold * 2.0),
-              transition: "opacity 700ms ease",
-            }}
-          >
-            GALFOLD explores what images of galaxies can reveal — and what they leave hidden — about the galaxies’ full three-dimensional structure.
-          </p>
         </div>
 
         {/* Phase-shifting editorial caption (emerges cleanly as wordmark recedes) */}
