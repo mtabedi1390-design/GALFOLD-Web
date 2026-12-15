@@ -67,7 +67,7 @@ export function ApertureHero({
   // Keep the title legible while it unfolds; the former 8% floor made
   // the 3D motion almost disappear at the end of the hero sequence.
   const wordmarkOpacity = 1 - fold * 0.24;
-  const wordmarkLift = -fold * 30;
+  const wordmarkLift = -fold * 52;
 
   return (
     <section
