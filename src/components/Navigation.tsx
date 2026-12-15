@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Menu, X } from "lucide-react";
 import { CHAPTERS } from "../data/galfold";
-import { GalfoldLockup, GalfoldMark } from "./Wordmark";
+import { GalfoldLockup } from "./Wordmark";
 
 interface NavigationProps {
   activeChapter: string;
@@ -146,9 +146,11 @@ export function Navigation({
         >
           <div className="flex items-center justify-between hairline-b pb-4">
             <div className="flex items-center gap-3">
-              <GalfoldMark size={22} polarity={polarity} />
-              <span className="font-telemetry text-[11px] uppercase tracking-[0.28em]">
-                GALFOLD · INDEX
+              <span className="font-display text-lg tracking-[0.04em] text-[var(--ink)]">
+                GALFOLD
+              </span>
+              <span className="font-telemetry text-[9px] uppercase tracking-[0.24em] text-[var(--ink-muted)]">
+                INDEX
               </span>
             </div>
             <button
