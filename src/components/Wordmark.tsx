@@ -1,60 +1,61 @@
+type Polarity = "positive" | "negative";
+
 interface MarkProps {
   className?: string;
   size?: number;
+  polarity?: Polarity;
 }
 
-/** Bespoke GALFOLD monogram: 2D glass plate, inclined elliptical disk, and pierced z_los axis */
-export function GalfoldMark({ className = "", size = 24 }: MarkProps) {
+const markSrc = (polarity: Polarity) =>
+  polarity === "positive"
+    ? "/brand/galfold_mark_white.svg"
+    : "/brand/galfold_mark.svg";
+
+const wordmarkSrc = (polarity: Polarity) =>
+  polarity === "positive"
+    ? "/brand/galfold_wordmark_final_white.svg"
+    : "/brand/galfold_wordmark_final.svg";
+
+/** Official GALFOLD symbol, with a theme-aware ink treatment. */
+export function GalfoldMark({
+  className = "",
+  size = 24,
+  polarity = "positive",
+}: MarkProps) {
   return (
-    <svg
-      width={size}
+    <img
+      src={markSrc(polarity)}
+      width={Math.round(size * (1851 / 2048))}
       height={size}
-      viewBox="0 0 32 32"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      className={className}
+      alt=""
       aria-hidden="true"
-    >
-      {/* 2D sky-plane plate frame */}
-      <rect
-        x="3.5"
-        y="3.5"
-        width="25"
-        height="25"
-        stroke="currentColor"
-        strokeWidth="1"
-        strokeOpacity="0.45"
-      />
-      {/* Projected 2D ellipse */}
-      <ellipse
-        cx="16"
-        cy="16"
-        rx="10.5"
-        ry="4.2"
-        transform="rotate(-24 16 16)"
-        stroke="currentColor"
-        strokeWidth="1.25"
-      />
-      {/* Unfolded orthogonal meridian half-arc */}
-      <path
-        d="M 16 5.5 A 10.5 10.5 0 0 1 16 26.5"
-        stroke="currentColor"
-        strokeWidth="0.9"
-        strokeOpacity="0.4"
-        strokeDasharray="2 2"
-      />
-      {/* Folded line-of-sight axis */}
-      <line
-        x1="16"
-        y1="1.5"
-        x2="16"
-        y2="30.5"
-        stroke="var(--accent)"
-        strokeWidth="1.15"
-      />
-      {/* Nucleus point */}
-      <circle cx="16" cy="16" r="1.65" fill="var(--accent)" />
-    </svg>
+      draggable={false}
+      className={className}
+    />
+  );
+}
+
+interface LockupProps {
+  polarity: Polarity;
+  width?: number;
+  className?: string;
+}
+
+/** Complete official wordmark and its "PROBABILISTIC 3D INFERENCE" signature. */
+export function GalfoldLockup({
+  polarity,
+  width = 160,
+  className = "",
+}: LockupProps) {
+  return (
+    <img
+      src={wordmarkSrc(polarity)}
+      width={width}
+      height={Math.round(width * (694 / 1924))}
+      alt="GALFOLD — Probabilistic 3D Inference"
+      draggable={false}
+      className={className}
+    />
   );
 }
 
@@ -63,80 +64,49 @@ interface DisplayWordmarkProps {
   fold: number;
   /** 0..1 initial mount focus reveal */
   reveal: number;
+  polarity: Polarity;
 }
 
-/**
- * Monumental kinetic wordmark whose two halves ("GAL" | "FOLD") subtly hinge
- * off a shared optical crease as the galaxy unfolds along z_los, leaving a
- * faint projected 2D echo on the focal plane.
- */
-export function GalfoldDisplayWordmark({ fold, reveal }: DisplayWordmarkProps) {
-  const hingeDeg = fold * 22;
-  const splitPx = fold * 14;
-  const echoOffset = fold * 18;
-  const echoOpacity = Math.min(0.28, fold * 0.34) * reveal;
+/** Official vector wordmark, animated with the hero's 2D-to-3D progression. */
+export function GalfoldDisplayWordmark({
+  fold,
+  reveal,
+  polarity,
+}: DisplayWordmarkProps) {
   const focusBlur = (1 - reveal) * 8;
-  const focusSpread = (1 - reveal) * 18;
+  const lift = fold * 10;
+  const compression = 1 - fold * 0.08;
 
   return (
     <div
-      className="relative inline-flex items-center justify-center select-none"
+      className="relative flex w-full items-center justify-center select-none"
       style={{
+        width: "min(90vw, 860px)",
         perspective: "1100px",
         opacity: reveal,
         filter: focusBlur > 0.05 ? `blur(${focusBlur.toFixed(2)}px)` : undefined,
-        transition: "opacity 900ms cubic-bezier(0.22,1,0.36,1), filter 900ms cubic-bezier(0.22,1,0.36,1)",
+        transition:
+          "opacity 900ms cubic-bezier(0.22,1,0.36,1), filter 900ms cubic-bezier(0.22,1,0.36,1)",
       }}
-      aria-label="GALFOLD"
     >
-      {/* Projected 2D focal-plane echo (stays flat behind as text unfolds) */}
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 flex items-center justify-center font-display uppercase leading-none text-[clamp(3.4rem,10.8vw,9.6rem)] tracking-[0.14em]"
-        style={{
-          color: "var(--accent)",
-          opacity: echoOpacity,
-          transform: `translate3d(0, ${echoOffset}px, -40px) scaleY(${1 - fold * 0.18})`,
-        }}
+      <h1
+        className="m-0 flex w-full items-center justify-center"
+        aria-label="GALFOLD — Probabilistic 3D Inference"
       >
-        <span className="-mr-[0.14em]">GAL</span>
-        <span className="mx-[0.1em] inline-block w-px" />
-        <span className="-mr-[0.14em]">FOLD</span>
-      </span>
-
-      {/* Primary hinged wordmark (tracking overhang cancelled for exact optical symmetry) */}
-      <h1 className="relative m-0 flex items-center font-display uppercase leading-[0.88] text-[clamp(3.4rem,10.8vw,9.6rem)] tracking-[0.14em] text-[var(--ink)]">
-        <span
-          className="inline-block -mr-[0.14em] will-change-transform"
-          style={{
-            transformOrigin: "right center",
-            transform: `translate3d(${-(splitPx + focusSpread)}px, 0, 0) rotateY(${hingeDeg}deg)`,
-          }}
-        >
-          GAL
-        </span>
-
-        {/* Central optical fold crease */}
-        <span
+        <img
+          src={wordmarkSrc(polarity)}
+          width={860}
+          height={Math.round(860 * (694 / 1924))}
+          alt=""
           aria-hidden="true"
-          className="relative mx-[0.1em] inline-block w-px self-stretch"
+          draggable={false}
+          className="block h-auto w-full"
           style={{
-            background:
-              "linear-gradient(180deg, transparent 0%, var(--accent) 24%, var(--accent) 76%, transparent 100%)",
-            opacity: 0.32 + fold * 0.62,
-            transform: `scaleY(${0.76 + fold * 0.36})`,
+            transform: `translate3d(0, ${lift}px, 0) scaleY(${compression})`,
+            transformOrigin: "center center",
+            transition: "transform 480ms cubic-bezier(0.22,1,0.36,1)",
           }}
         />
-
-        <span
-          className="inline-block -mr-[0.14em] will-change-transform"
-          style={{
-            transformOrigin: "left center",
-            transform: `translate3d(${splitPx + focusSpread}px, 0, 0) rotateY(${-hingeDeg}deg)`,
-          }}
-        >
-          FOLD
-        </span>
       </h1>
     </div>
   );

@@ -4,6 +4,7 @@ import { GalfoldDisplayWordmark } from "./Wordmark";
 
 interface ApertureHeroProps {
   fold: number;
+  polarity: "positive" | "negative";
   manualFold: number | null;
   onManualFoldChange: (v: number | null) => void;
   onOrbitDrag: (dx: number, dy: number) => void;
@@ -15,6 +16,7 @@ interface ApertureHeroProps {
 
 export function ApertureHero({
   fold,
+  polarity,
   manualFold,
   onManualFoldChange,
   onOrbitDrag,
@@ -135,7 +137,7 @@ export function ApertureHero({
                 "radial-gradient(ellipse 58% 64% at 50% 44%, rgba(var(--bg-rgb), 0.68) 0%, transparent 100%)",
             }}
           />
-          <GalfoldDisplayWordmark fold={fold} reveal={reveal} />
+          <GalfoldDisplayWordmark fold={fold} reveal={reveal} polarity={polarity} />
           <p
             className="mt-3 max-w-xl font-serif text-xl italic leading-snug text-[var(--ink)] sm:text-2xl"
             style={{

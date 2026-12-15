@@ -54,7 +54,7 @@ export function App() {
     document.documentElement.setAttribute("data-polarity", polarity);
     const meta = document.querySelector('meta[name="theme-color"]');
     if (meta) {
-      meta.setAttribute("content", polarity === "positive" ? "#08090C" : "#ECE7DD");
+      meta.setAttribute("content", polarity === "positive" ? "#08090C" : "#FBF5E7");
     }
   }, [polarity]);
 
@@ -349,6 +349,7 @@ export function App() {
       <main>
         <ApertureHero
           fold={heroFold}
+          polarity={polarity}
           manualFold={manualHeroFold}
           onManualFoldChange={setManualHeroFold}
           onOrbitDrag={handleOrbitDrag}
