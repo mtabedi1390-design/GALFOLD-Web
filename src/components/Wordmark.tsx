@@ -144,6 +144,21 @@ export function GalfoldDisplayWordmark({
       data-fold={f.toFixed(3)}
       data-reveal={t.toFixed(3)}
     >
+      {/* The original faint 2D sky-plane echo remains behind the hinged letters. */}
+      <svg
+        viewBox="90 100 2380 450"
+        className="pointer-events-none absolute inset-0 h-full w-full"
+        style={{
+          color: "var(--accent)",
+          opacity: reducedMotion ? 0 : f * 0.22 * t,
+          transform: `translate3d(0, ${f * 15}px, -32px) scaleY(${1 - f * 0.12})`,
+        }}
+        aria-hidden="true"
+        focusable="false"
+      >
+        <path d={GALFOLD_V4_WORD_PATH} fill="currentColor" />
+      </svg>
+
       <h1
         className="relative m-0 flex h-full w-full items-center"
         style={{ transformStyle: "preserve-3d" }}
