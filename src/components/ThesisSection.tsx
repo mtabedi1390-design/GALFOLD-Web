@@ -153,6 +153,123 @@ export function ThesisSection() {
               </p>
             </div>
 
+            <div className="mt-10 border-t border-[var(--rule)] pt-6">
+              <div className="font-telemetry text-[9.5px] uppercase tracking-[0.16em] text-[var(--accent)]">
+                Research-level formulation
+              </div>
+              <h3 className="mt-2 font-serif text-2xl text-[var(--ink)]">
+                The inverse problem is a question of identifiability.
+              </h3>
+              <p className="mt-2 text-[13px] leading-relaxed text-[var(--ink-secondary)]">
+                This layer separates the latent galaxy, line-of-sight physics,
+                and measurement process. It defines the mathematical target
+                for GALFOLD, not a claim that a complete radiative-transfer
+                or inference engine is already implemented.
+              </p>
+
+              <div className="mt-5 space-y-3">
+                <details open className="group border border-[var(--rule)] bg-[var(--surface)]">
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-4 py-3.5 focus-visible:outline-1 focus-visible:outline-[var(--accent)]">
+                    <span className="font-serif text-lg text-[var(--ink)]">
+                      1 · Latent state and the forward operator
+                    </span>
+                    <span className="font-telemetry text-[9px] uppercase tracking-[0.14em] text-[var(--accent)] group-open:hidden">Expand</span>
+                    <span className="hidden font-telemetry text-[9px] uppercase tracking-[0.14em] text-[var(--ink-muted)] group-open:inline">Collapse</span>
+                  </summary>
+                  <div className="space-y-3 border-t border-[var(--rule)] px-4 py-4">
+                    <p className="text-[12.5px] leading-relaxed text-[var(--ink-secondary)]">
+                      Let Θ contain the intrinsic stellar distribution,
+                      stellar-population fields, dust geometry, and structural
+                      components; let Ω denote viewing orientation. A
+                      wavelength-dependent, absorption-only starting point is:
+                    </p>
+                    <div className="overflow-x-auto border-l-2 border-[var(--accent)] bg-[var(--surface-elevated)] px-3 py-3 font-mono text-[11px] leading-[1.8] text-[var(--ink)]">
+                      <div>j_b(r) = ρ_⋆(r) · ℓ_b(r | age, Z, IMF, SFH)</div>
+                      <div>τ_b(s) = ∫_s^observer α_b(r(s′)) ds′</div>
+                      <div>I_b(x,y) = ∫ j_b(r(s)) exp[−τ_b(s)] ds</div>
+                      <div className="mt-1 border-t border-[var(--rule)] pt-2">
+                        D_b = M_b (K_b * I_b(Θ, Ω)) + ε_b
+                      </div>
+                    </div>
+                    <p className="text-[12px] leading-relaxed text-[var(--ink-muted)]">
+                      ρ_⋆ is stellar-mass density, ℓ_b is luminosity per unit
+                      stellar mass in band b, α_b is the extinction coefficient,
+                      K_b is the band-dependent point-spread function, and M_b
+                      represents pixel response, sampling, and masking. This
+                      expression omits scattering and dust emission.
+                    </p>
+                  </div>
+                </details>
+
+                <details className="group border border-[var(--rule)] bg-[var(--surface)]">
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-4 py-3.5 focus-visible:outline-1 focus-visible:outline-[var(--accent)]">
+                    <span className="font-serif text-lg text-[var(--ink)]">
+                      2 · Identifiability and ill-conditioned directions
+                    </span>
+                    <span className="font-telemetry text-[9px] uppercase tracking-[0.14em] text-[var(--accent)] group-open:hidden">Expand</span>
+                    <span className="hidden font-telemetry text-[9px] uppercase tracking-[0.14em] text-[var(--ink-muted)] group-open:inline">Collapse</span>
+                  </summary>
+                  <div className="space-y-3 border-t border-[var(--rule)] px-4 py-4">
+                    <p className="text-[12.5px] leading-relaxed text-[var(--ink-secondary)]">
+                      Write the complete forward map as F(Θ, Ω, η), where η
+                      collects instrumental and background nuisance parameters.
+                      Distinct admissible states that produce indistinguishable
+                      images form an observational equivalence class:
+                    </p>
+                    <div className="border-l-2 border-[var(--signal)] bg-[var(--surface-elevated)] px-3 py-3 font-mono text-[11px] leading-relaxed text-[var(--ink)]">
+                      F(Θ₁, Ω₁, η₁) ≈ F(Θ₂, Ω₂, η₂)
+                      <br />
+                      within the noise and model tolerance
+                    </div>
+                    <p className="text-[12.5px] leading-relaxed text-[var(--ink-secondary)]">
+                      Locally, δD ≈ J_F δq. Small singular values of the
+                      forward-map Jacobian J_F identify combinations of shape,
+                      orientation, dust, and population parameters that barely
+                      change the predicted image. These weakly constrained
+                      directions depend on morphology, inclination, PSF,
+                      wavelength coverage, and signal-to-noise.
+                    </p>
+                    <p className="text-[12px] leading-relaxed text-[var(--ink-muted)]">
+                      Priors can regularize these directions, but a narrow
+                      posterior is not proof that the image identified the
+                      solution. Prior sensitivity and posterior multi-modality
+                      must remain visible.
+                    </p>
+                  </div>
+                </details>
+
+                <details className="group border border-[var(--rule)] bg-[var(--surface)]">
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-4 py-3.5 focus-visible:outline-1 focus-visible:outline-[var(--accent)]">
+                    <span className="font-serif text-lg text-[var(--ink)]">
+                      3 · Why multi-band light is not a depth measurement
+                    </span>
+                    <span className="font-telemetry text-[9px] uppercase tracking-[0.14em] text-[var(--accent)] group-open:hidden">Expand</span>
+                    <span className="hidden font-telemetry text-[9px] uppercase tracking-[0.14em] text-[var(--ink-muted)] group-open:inline">Collapse</span>
+                  </summary>
+                  <div className="space-y-3 border-t border-[var(--rule)] px-4 py-4">
+                    <p className="text-[12.5px] leading-relaxed text-[var(--ink-secondary)]">
+                      Different filters sample different parts of the stellar
+                      spectral energy distribution and respond differently to
+                      extinction. They are additional measurements of the same
+                      projected sightlines, not independent viewpoints.
+                    </p>
+                    <p className="text-[12.5px] leading-relaxed text-[var(--ink-secondary)]">
+                      Age, metallicity, star-formation history, the assumed
+                      initial mass function, and dust all affect ℓ_b and the
+                      mapping between stellar mass and observed light. A
+                      three-dimensional luminosity estimate is therefore not
+                      automatically a three-dimensional stellar-mass estimate.
+                    </p>
+                    <p className="text-[12px] leading-relaxed text-[var(--ink-muted)]">
+                      Kinematics, where available, add complementary
+                      constraints on gravitational potential and orbital
+                      structure; they do not guarantee uniqueness.
+                    </p>
+                  </div>
+                </details>
+              </div>
+            </div>
+
             <p className="text-[13px] leading-relaxed text-[var(--ink-muted)]">
               GALFOLD investigates whether physical geometry, simulation
               reference structures, multi-band information, and probabilistic

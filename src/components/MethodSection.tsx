@@ -97,6 +97,83 @@ export function MethodSection() {
           </article>
         </div>
 
+        <div className="mt-16 border-t border-[var(--rule)] pt-8">
+          <div className="flex flex-wrap items-baseline justify-between gap-3">
+            <div>
+              <div className="font-telemetry text-[9.5px] uppercase tracking-[0.16em] text-[var(--signal)]">
+                Validation architecture
+              </div>
+              <h3 className="mt-2 font-serif text-3xl text-[var(--ink)]">
+                What would count as scientific evidence?
+              </h3>
+            </div>
+            <span className="font-telemetry text-[9px] uppercase tracking-[0.14em] text-[var(--ink-muted)]">
+              Proposed evaluation protocol
+            </span>
+          </div>
+          <p className="mt-4 max-w-4xl text-[13.5px] leading-relaxed text-[var(--ink-secondary)]">
+            A visually convincing volume is not enough. Evaluation must test
+            the posterior in observation space, compare inferred structure
+            with known simulation truth, and measure whether uncertainty
+            remains calibrated as morphology and observing conditions change.
+          </p>
+          <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <article className="hairline-box bg-[var(--surface)] p-5">
+              <div className="font-telemetry text-[9.5px] uppercase tracking-[0.14em] text-[var(--accent)]">01 · Leakage-resistant partitioning</div>
+              <h4 className="mt-2 font-serif text-xl text-[var(--ink)]">Split by galaxy, not by projection</h4>
+              <p className="mt-2 text-[12.5px] leading-relaxed text-[var(--ink-secondary)]">
+                All viewing angles, crops, and derived products from one
+                parent subhalo must remain in the same split. Otherwise,
+                near-duplicate projections of one simulated object can enter
+                both training and test sets, inflating apparent
+                generalization. The held-out unit is the galaxy identity.
+              </p>
+            </article>
+            <article className="hairline-box bg-[var(--surface)] p-5">
+              <div className="font-telemetry text-[9.5px] uppercase tracking-[0.14em] text-[var(--accent)]">02 · Posterior predictive checks</div>
+              <h4 className="mt-2 font-serif text-xl text-[var(--ink)]">Re-project every candidate</h4>
+              <p className="mt-2 text-[12.5px] leading-relaxed text-[var(--ink-secondary)]">
+                Draw candidate structures from the inferred posterior, pass
+                them through the band-dependent observation operator, and
+                compare the resulting images with the data using PSF-aware
+                residuals, uncertainty maps, colour information, and
+                masked-pixel handling. An image-space fit is necessary,
+                not sufficient.
+              </p>
+            </article>
+            <article className="hairline-box bg-[var(--surface)] p-5">
+              <div className="font-telemetry text-[9.5px] uppercase tracking-[0.14em] text-[var(--signal)]">03 · Recovery against simulation truth</div>
+              <h4 className="mt-2 font-serif text-xl text-[var(--ink)]">Test the hidden volume itself</h4>
+              <p className="mt-2 text-[12.5px] leading-relaxed text-[var(--ink-secondary)]">
+                Where intrinsic 3D reference data exist, compare posterior
+                samples with the actual simulated volume using mass-weighted
+                density errors, radial profiles, intrinsic shape tensors,
+                component geometry, and recovery of low-surface-density
+                structure. Re-projection consistency alone cannot distinguish
+                different but observationally equivalent volumes.
+              </p>
+            </article>
+            <article className="hairline-box bg-[var(--surface)] p-5">
+              <div className="font-telemetry text-[9.5px] uppercase tracking-[0.14em] text-[var(--signal)]">04 · Calibration and domain shift</div>
+              <h4 className="mt-2 font-serif text-xl text-[var(--ink)]">Measure when uncertainty can be trusted</h4>
+              <p className="mt-2 text-[12.5px] leading-relaxed text-[var(--ink-secondary)]">
+                Evaluate interval or region coverage and simulation-based
+                calibration under the stated generative model, stratified by
+                morphology, inclination, dust, signal-to-noise, and resolution.
+                Then test cross-simulation transfer. Calibration under one
+                simulator does not establish that it describes the real
+                Universe.
+              </p>
+            </article>
+          </div>
+          <p className="mt-4 text-[11.5px] leading-relaxed text-[var(--ink-muted)]">
+            This is a proposed validation hierarchy, not a list of completed
+            GALFOLD benchmarks. It separates consistency with an image from
+            recovery of hidden simulation truth and eventual observational
+            validity.
+          </p>
+        </div>
+
         <div className="mt-16">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
@@ -193,6 +270,22 @@ export function MethodSection() {
           </div>
         </div>
       </div>
+        <div className="mt-10 border-t border-[var(--rule)] pt-5">
+          <div className="font-telemetry text-[9.5px] uppercase tracking-[0.15em] text-[var(--ink-muted)]">
+            Selected foundations
+          </div>
+          <div className="mt-3 flex flex-wrap gap-x-6 gap-y-2 text-[12px] leading-relaxed text-[var(--ink-secondary)]">
+            <a href="https://doi.org/10.1017/S0074180900185420" target="_blank" rel="noreferrer" className="underline decoration-[var(--rule-strong)] underline-offset-4 hover:text-[var(--accent)]">
+              Rybicki (1987) · Deprojection of Galaxies
+            </a>
+            <a href="https://doi.org/10.1093/mnras/279.3.993" target="_blank" rel="noreferrer" className="underline decoration-[var(--rule-strong)] underline-offset-4 hover:text-[var(--accent)]">
+              Gerhard &amp; Binney (1996) · On the deprojection of axisymmetric bodies
+            </a>
+            <a href="https://doi.org/10.1186/s40668-019-0028-x" target="_blank" rel="noreferrer" className="underline decoration-[var(--rule-strong)] underline-offset-4 hover:text-[var(--accent)]">
+              Nelson et al. (2019) · IllustrisTNG public data release
+            </a>
+          </div>
+        </div>
     </section>
   );
 }

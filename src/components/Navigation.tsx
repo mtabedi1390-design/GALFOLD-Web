@@ -206,9 +206,17 @@ export function Navigation({
       {/* Desktop left-edge Meridian Vernier Rail */}
       <aside
         aria-label="Meridian chapter scale"
-        className="fixed left-5 top-1/2 z-30 hidden -translate-y-1/2 xl:flex flex-col items-start gap-5 pointer-events-auto"
+        className="fixed left-3 top-1/2 z-20 hidden -translate-y-1/2 xl:flex flex-col items-start pointer-events-auto"
       >
-        <div className="relative flex flex-col gap-3.5 pl-3">
+        <div
+          className="relative flex flex-col gap-3 pl-3 pr-2.5 py-3 rounded-sm border"
+          style={{
+            backgroundColor: "var(--surface-veil)",
+            borderColor: "var(--rule)",
+            backdropFilter: "blur(14px)",
+            WebkitBackdropFilter: "blur(14px)",
+          }}
+        >
           {/* Continuous meridian rule + responsive vernier needle */}
           <div
             className="absolute left-0 top-1.5 bottom-1.5 w-px"
@@ -235,13 +243,13 @@ export function Navigation({
                 aria-label={`Jump to ${ch.index} ${ch.label}`}
               >
                 <span
-                  className="font-telemetry text-[9.5px] tracking-[0.14em] transition-colors"
+                  className="font-telemetry text-[9px] tracking-[0.12em] transition-colors"
                   style={{ color: active ? "var(--accent)" : "var(--ink-muted)" }}
                 >
                   {ch.index}
                 </span>
                 <span
-                  className={`font-telemetry text-[9.5px] uppercase tracking-[0.16em] transition-all duration-200 whitespace-nowrap ${
+                  className={`font-telemetry text-[9px] uppercase tracking-[0.14em] transition-all duration-300 whitespace-nowrap ${
                     active
                       ? "opacity-100 translate-x-0 text-[var(--ink)]"
                       : "opacity-0 -translate-x-1 text-[var(--ink-secondary)] group-hover:opacity-100 group-hover:translate-x-0"
