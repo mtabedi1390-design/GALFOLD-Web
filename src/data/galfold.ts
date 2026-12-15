@@ -18,19 +18,19 @@ export const EPISTEMIC_TIERS: EpistemicTier[] = [
   {
     id: "motivation",
     code: "E·I",
-    label: "Established Scientific Motivation",
+    label: "Established science",
     shortLabel: "Established",
     description:
-      "Well-known astrophysics, projection geometry, and inverse-problem theory grounding why 3D inference is both difficult and valuable.",
+      "Scientific ideas and earlier discoveries that explain why understanding a galaxy’s full 3D shape from an image is difficult.",
     tone: "ink",
   },
   {
     id: "foundation",
     code: "E·II",
-    label: "Implemented Research Foundations",
+    label: "Research foundations",
     shortLabel: "Foundations",
     description:
-      "Problem formulation, coordinate conventions, projection framing, and conceptual evaluation principles assembled to guide study.",
+      "The core questions, data conventions, and working principles prepared to guide the project.",
     tone: "accent",
   },
   {
@@ -39,7 +39,7 @@ export const EPISTEMIC_TIERS: EpistemicTier[] = [
     label: "Preliminary Experiments",
     shortLabel: "Preliminary",
     description:
-      "Early, exploratory investigations on simplified synthetic geometries. Not validated on real observations or finalized as results.",
+      "Early tests using simplified computer-generated examples. These are exploratory and have not been validated against real telescope observations.",
     tone: "signal",
   },
   {
@@ -48,7 +48,7 @@ export const EPISTEMIC_TIERS: EpistemicTier[] = [
     label: "Ongoing Development",
     shortLabel: "Ongoing",
     description:
-      "Active research directions under formulation, iteration, and stress-testing — subject to revision as hypotheses are tested.",
+      "Work currently being developed and tested. Methods and ideas may change as the research progresses.",
     tone: "dust",
   },
   {
@@ -57,7 +57,7 @@ export const EPISTEMIC_TIERS: EpistemicTier[] = [
     label: "Long-Term Objectives",
     shortLabel: "Long-Term",
     description:
-      "Aspirational scientific milestones requiring sustained modeling, benchmarking, and peer-reviewed scrutiny to realize.",
+      "Longer-term goals that will require further development, careful testing, and review by the scientific community.",
     tone: "muted",
   },
 ];
@@ -71,7 +71,7 @@ export interface ChapterMeta {
 }
 
 export const CHAPTERS: ChapterMeta[] = [
-  { id: "aperture", index: "00", label: "Aperture", subtitle: "The Folded Plate" },
+  { id: "aperture", index: "00", label: "Aperture", subtitle: "The hidden depth of galaxies" },
   {
     id: "thesis",
     index: "01",
@@ -84,34 +84,34 @@ export const CHAPTERS: ChapterMeta[] = [
     index: "02",
     label: "Optics",
     navLabel: "Optics",
-    subtitle: "Projection Null-Space Lab",
+    subtitle: "Why different galaxies can look alike",
   },
   {
     id: "atlas",
     index: "03",
     label: "Atlas",
     navLabel: "Atlas",
-    subtitle: "Synthetic Morphology Plates",
+    subtitle: "Examples of galaxy shapes",
   },
   {
     id: "method",
     index: "04",
     label: "Method",
     navLabel: "Method",
-    subtitle: "Forward & Inverse Framing",
+    subtitle: "From telescope image to 3D structure",
   },
   {
     id: "program",
     index: "05",
     label: "Program",
     navLabel: "Program",
-    subtitle: "Horizon & Epistemic Ledger",
+    subtitle: "Research progress and future goals",
   },
   {
     id: "colloquium",
     index: "06",
     label: "Colloquium",
-    subtitle: "Inquiry & Colophon",
+    subtitle: "Questions and contact",
   },
 ];
 
@@ -151,11 +151,11 @@ export const ATLAS_PLATES: AtlasPlate[] = [
     scaleNote: "Illustrative analytic disk (arbitrary kpc)",
     degeneracyClass: "Near/far-side & warp ambiguity",
     summary:
-      "A two-armed logarithmic density-wave disk paired with a compact classical bulge and a subtle integral-sign outer warp that bends out of the midplane.",
+      "A spiral galaxy with two main arms, a bright central region, and an outer disk that bends slightly above and below its usual plane.",
     hiddenFeature:
-      "When collapsed onto the sky plane, the outer S-warp masquerades as a gentle twist in spiral-arm pitch angle rather than genuine vertical displacement.",
+      "From some angles, the bend can look like a change in the spiral arms rather than a real change in the galaxy’s depth.",
     inferenceChallenge:
-      "Separating vertical disk flaring and warping from intrinsic non-axisymmetric arm geometry without kinematic line-of-sight velocity maps.",
+      "The challenge is to tell whether the disk is bending or whether the spiral pattern itself simply has a different shape.",
     seed: 104729,
   },
   {
@@ -169,11 +169,11 @@ export const ATLAS_PLATES: AtlasPlate[] = [
     scaleNote: "Illustrative triaxial bar + ring",
     degeneracyClass: "Bar azimuth–inclination coupling",
     summary:
-      "A pronounced triaxial stellar bar feeding an inner resonance ring, surrounded by tightly wound outer arms and a mildly boxy/peanut central bulge.",
+      "A galaxy with a long central bar, a ring of stars near its center, and spiral arms farther out.",
     hiddenFeature:
-      "Foreshortening along the observer's azimuth compresses the elongated bar toward the nucleus, concealing its true 3D aspect ratio and vertical peanut thickening.",
+      "Seen from certain directions, the bar can look shorter and flatter than it really is.",
     inferenceChallenge:
-      "Disentangling intrinsic bar ellipticity and viewing azimuth from disk inclination and central bulge flattening in a single broadband projection.",
+      "The challenge is to work out the bar’s true shape and tilt from a single image.",
     seed: 229937,
   },
   {
@@ -187,11 +187,11 @@ export const ATLAS_PLATES: AtlasPlate[] = [
     scaleNote: "Illustrative smooth bulge + disk",
     degeneracyClass: "Oblate–prolate–triaxial cone",
     summary:
-      "A smooth, dust-poor system dominated by a dense Sérsic-like spheroid embedded in a featureless thick disk — classic textbook territory for deprojection non-uniqueness.",
+      "A smooth, lens-shaped galaxy with a bright central body and a broad disk, but few obvious spiral features.",
     hiddenFeature:
-      "In the absence of sharp spiral tracers or dust lanes, a broad cone of oblate, prolate, and triaxial intrinsic densities maps onto nearly indistinguishable isophotes.",
+      "Without clear spiral arms or dust lanes, several different 3D shapes can produce almost the same image.",
     inferenceChallenge:
-      "Quantifying the full posterior volume of allowed intrinsic shapes rather than collapsing to a single overconfident axisymmetric reconstruction.",
+      "The challenge is to compare possible shapes without choosing one answer too confidently.",
     seed: 381223,
   },
   {
@@ -205,11 +205,11 @@ export const ATLAS_PLATES: AtlasPlate[] = [
     scaleNote: "Illustrative disturbed encounter",
     degeneracyClass: "Line-of-sight superposition",
     summary:
-      "A primary disturbed disk linked to a compact companion by a curving tidal bridge and an extended counter-tail sweeping far along the unobserved depth axis.",
+      "Two galaxies are interacting, with streams of stars stretched between and beyond them.",
     hiddenFeature:
-      "Projected onto 2D, the companion appears nearly embedded in the primary's outer arm; unfolding z_los reveals a wide physical separation behind the disk plane.",
+      "In a flat image, one galaxy may appear to overlap the other even when they are separated in depth.",
     inferenceChallenge:
-      "Distinguishing genuine 3D tidal bridges and orbital geometry from chance foreground/background projection overlap and asymmetric dust extinction.",
+      "The challenge is to tell real connections between galaxies from structures that only appear close because of the viewing direction.",
     seed: 519083,
   },
   {
@@ -223,11 +223,11 @@ export const ATLAS_PLATES: AtlasPlate[] = [
     scaleNote: "Illustrative thin + thick disk",
     degeneracyClass: "Azimuthal & extinction erasure",
     summary:
-      "An almost razor-thin late-type disk seen nearly edge-on, bisected by an optically thick midplane dust lane that extinguishes starlight from the far half of the galaxy.",
+      "A thin disk galaxy viewed almost from the side, with a dark dust lane running through its middle.",
     hiddenFeature:
-      "Edge-on viewing exposes vertical scale height directly while almost completely folding away spiral arm multiplicity, azimuthal phase, and inner-bar orientation.",
+      "This view makes the galaxy’s thickness easier to see, but hides much of its spiral pattern.",
     inferenceChallenge:
-      "Recovering non-axisymmetric in-plane structure behind heavy line-of-sight self-absorption where forward projection is strongly non-linear.",
+      "The challenge is to understand what lies behind the dust and recover the galaxy’s shape from this narrow viewpoint.",
     seed: 673411,
   },
   {
@@ -241,11 +241,11 @@ export const ATLAS_PLATES: AtlasPlate[] = [
     scaleNote: "Illustrative faint stream + disk",
     degeneracyClass: "Noise-floor & shell ambiguity",
     summary:
-      "A diffuse, faint stellar disk enclosed by a wide, inclined stellar stream and tenuous halo substructure hovering close to the observational sky-noise floor.",
+      "A faint, spread-out galaxy surrounded by dim streams of stars and a loose outer halo.",
     hiddenFeature:
-      "A delicate polar-inclined stream wraps high above and below the main disk, vanishing into faint asymmetric smudges once compressed into a noisy 2D plate.",
+      "These faint structures can almost disappear when the galaxy is viewed as a flat image with background noise.",
     inferenceChallenge:
-      "Preserving calibrated uncertainty at low signal-to-noise where priors dominate the likelihood and hallucinated substructure must be strictly avoided.",
+      "The challenge is to separate real faint structures from noise and be clear about what remains uncertain.",
     seed: 814927,
   },
 ];
@@ -273,10 +273,10 @@ export const PIPELINE_STAGES: PipelineStage[] = [
     inverseSymbol: "p(ρ | I, θ)",
     status: "objective",
     summary:
-      "In the forward direction, a galaxy is represented as a 3D distribution of stellar luminosity, dust, and multi-component morphology drawn from analytic models or cosmological simulations. In the inverse direction, the target is not a single deterministic mesh, but a calibrated distribution over plausible 3D structures.",
+      "First, we describe a galaxy in three dimensions and work out how it might look from a chosen viewpoint. Working in the opposite direction means comparing the different 3D structures that could have produced the image.",
     tension:
-      "Point estimates conceal the projection null-space. A scientifically usable reconstruction must communicate where depth is tightly constrained and where multiple geometries remain equally consistent with the data.",
-    note: "Conceptual target formulation; no validated 3D posterior estimator is claimed as complete.",
+      "A single best-guess picture can hide important alternatives. A useful result should show which features are supported by the image and where several explanations are still possible.",
+    note: "This is a research goal; a complete and validated 3D inference model is not yet available.",
   },
   {
     id: "orientation",
@@ -287,10 +287,10 @@ export const PIPELINE_STAGES: PipelineStage[] = [
     inverseSymbol: "SO(3) / Z₂",
     status: "foundation",
     summary:
-      "Rotating an intrinsic 3D galaxy into the observer's frame couples inclination, position angle, and intrinsic triaxiality. Exploring geometric equivariance and explicit pose factorization helps isolate viewing angle from genuine morphological variation.",
+      "A galaxy can look very different depending on the angle from which it is viewed. The research needs to separate changes caused by viewpoint from differences in the galaxy itself.",
     tension:
-      "Mirror-reflection symmetries across the sky plane (near-side vs. far-side) and continuous inclination-ellipticity tradeoffs persist unless broken by subtle cues such as dust-lane asymmetry or external priors.",
-    note: "Grounded in classical projection geometry and ongoing representation study.",
+      "Some views make it difficult to tell which side of a galaxy is closer to us, or whether a shape looks narrow because of its true structure or its viewing angle.",
+    note: "Based on established geometry, with methods still being explored.",
   },
   {
     id: "transfer",
@@ -301,10 +301,10 @@ export const PIPELINE_STAGES: PipelineStage[] = [
     inverseSymbol: "A⁻¹_reg ( · )",
     status: "ongoing",
     summary:
-      "Photons accumulate along the line of sight while encountering wavelength-dependent dust absorption and scattering. Because integration discards depth ordering, the inverse operator is formally ill-posed and requires physically grounded regularization.",
+      "Light from different parts of a galaxy combines on its way to the telescope, and dust can absorb or scatter some of it. Because the final image does not preserve the order of objects in depth, recovering the original structure is difficult.",
     tension:
-      "Optically thin approximations are mathematically clean but miss the exact dust asymmetries that carry depth clues; full radiative transfer is rich in signal yet computationally demanding to invert at scale.",
-    note: "Active area of methodological exploration between analytic forward operators and learned surrogates.",
+      "Simple models of dust are easier to use but leave out some details. More complete models may provide extra clues, but are much harder to calculate.",
+    note: "An active area of research: finding practical ways to model how light travels through galaxies.",
   },
   {
     id: "instrument",
@@ -315,10 +315,10 @@ export const PIPELINE_STAGES: PipelineStage[] = [
     inverseSymbol: "c(I_obs, K, σ)",
     status: "preliminary",
     summary:
-      "Real astronomical plates are finite, blurred by a point-spread function, sampled onto pixels, masked by foreground stars, and limited by sky background and photon noise. Conditioning inference explicitly on known measurement operators separates physics from telescope nuisance.",
+      "Telescope images have limited sharpness and can be affected by foreground stars, background light, and measurement noise. These effects need to be considered when comparing a model galaxy with an observed image.",
     tension:
-      "Models trained on idealized, noise-free synthetic projections degrade sharply under real seeing, bandpass shifts, and unmodeled background systematics — the simulation-to-observation domain gap.",
-    note: "Exploratory synthetic-degradation studies only; no telescope-specific validation has been performed.",
+      "A method that works on clean computer-generated images may struggle with real telescope data. Understanding this difference is an important part of the research.",
+    note: "Only early tests with simulated images; no validation for a specific telescope has been completed.",
   },
   {
     id: "plate",
@@ -329,10 +329,10 @@ export const PIPELINE_STAGES: PipelineStage[] = [
     inverseSymbol: "Φ(I) → h",
     status: "motivation",
     summary:
-      "Everything accessible to an imaging observer sits inside the two-dimensional surface-brightness field (and, when available, multi-band color gradients or auxiliary measurements). Extracting subtle global symmetry and faint outer-envelope cues anchors the inverse pipeline.",
+      "An image records how bright different parts of a galaxy appear. Images in several colours and other available measurements can provide additional clues about its structure.",
     tension:
-      "High-dynamic-range structure spans bright compact nuclei and faint tidal outskirts orders of magnitude dimmer; naive loss weighting ignores the faint outer geometry most sensitive to 3D history.",
-    note: "Established observational framing linking classical surface photometry and modern representation learning.",
+      "A galaxy can contain both very bright central regions and extremely faint outer features. The faint details may be important, but are also the easiest to lose in noisy images.",
+    note: "A well-established way of describing astronomical images, connected to newer computational methods.",
   },
 ];
 
@@ -346,39 +346,39 @@ export interface FoundationRow {
 
 export const FOUNDATION_MATRIX: FoundationRow[] = [
   {
-    domain: "Analytic 3D Morphologies",
-    role: "Controlled testbeds with exact, closed-form ground truth and tunable degeneracies.",
-    examples: "Sérsic spheroids, exponential & flared disks, triaxial bars, logarithmic arms, synthetic warps.",
+    domain: "Simplified 3D galaxy models",
+    role: "Simple galaxy shapes with known properties, useful for testing how different structures can look in an image.",
+    examples: "Smooth galaxies, thin and thick disks, central bars, spiral arms, and bent disks.",
     status: "foundation",
-    caveat: "Over-simplified relative to real galaxies; used for diagnostics, never as proof of real-world fidelity.",
+    caveat: "These examples are simpler than real galaxies. They help test ideas but cannot prove that a method will work on real observations.",
   },
   {
-    domain: "Cosmological Simulations",
-    role: "Physically motivated priors capturing hierarchical assembly, mergers, and realistic 3D asymmetries.",
-    examples: "Public hydrodynamical galaxy-formation simulation paradigms (general literature class).",
+    domain: "Galaxy-formation simulations",
+    role: "Computer simulations that show how galaxies may form, change, merge, and develop complex shapes.",
+    examples: "Large computer simulations of the universe and galaxy formation.",
     status: "ongoing",
-    caveat: "Sub-grid physics differs across suites; GALFOLD claims no institutional endorsement or completed benchmark on any specific suite.",
+    caveat: "Different simulations use different assumptions. Using simulation data does not mean a method has been proven or independently validated.",
   },
   {
-    domain: "Synthetic Projection Engine",
-    role: "Deterministic forward mapping from 3D density volumes to multi-angle 2D mock observations.",
-    examples: "Arbitrary SO(3) viewpoints, simplified extinction proxies, PSF convolution, noise & masking.",
+    domain: "Creating simulated telescope images",
+    role: "Turning a known 3D model into 2D images from different viewing angles.",
+    examples: "Different viewing directions, simplified dust effects, image blur, noise, and missing pixels.",
     status: "ongoing",
-    caveat: "Bridging simplified projection proxies to full multi-wavelength radiative transfer remains open work.",
+    caveat: "The current simplified image-making process does not yet include every detail of how light travels through dust and space.",
   },
   {
-    domain: "Probabilistic & Geometric ML",
-    role: "Learning conditional distributions over 3D structure while honoring physical and geometric constraints.",
-    examples: "Simulation-based inference, implicit/volumetric fields, conditional generative models, equivariant priors.",
+    domain: "Machine learning and 3D geometry",
+    role: "Exploring whether machine learning can compare possible 3D galaxy shapes while respecting what is known about physics and geometry.",
+    examples: "Learning from simulations, representing 3D shapes, and comparing multiple possible explanations.",
     status: "preliminary",
-    caveat: "Architecture selection is exploratory; calibration and out-of-distribution robustness remain unproven.",
+    caveat: "The best approach is still being explored. Its reliability on unfamiliar galaxies has not yet been established.",
   },
   {
-    domain: "Observational Domain Gap",
-    role: "Long-horizon study of how synthetic-trained estimators behave under real survey systematics.",
-    examples: "Multi-band photometry, PSF mismatch, foreground blending, redshift-dependent resolution limits.",
+    domain: "The gap between simulations and telescope data",
+    role: "Studying whether methods developed with simulated images can also work with real astronomical observations.",
+    examples: "Images in different colours, image sharpness, overlapping foreground objects, and changes in detail with distance.",
     status: "objective",
-    caveat: "No validation against real telescope observations has been conducted or published.",
+    caveat: "The project has not yet been tested or validated against real telescope observations.",
   },
 ];
 
@@ -396,77 +396,77 @@ export const HORIZON_ENTRIES: HorizonEntry[] = [
     id: "h-1",
     tier: "motivation",
     code: "01",
-    title: "The Ill-Posed Geometry of Sky-Plane Light",
+    title: "Why galaxy images hide depth",
     summary:
-      "Decades of extragalactic astronomy establish that projecting a 3D galaxy onto a 2D detector erases line-of-sight depth, creating classical degeneracies in intrinsic shape, inclination, bar geometry, and tidal-feature ordering.",
+      "When a three-dimensional galaxy is shown in a two-dimensional image, information about how stars are arranged from near to far is lost. Different structures can therefore look similar.",
     deliverables: [
-      "Literature synthesis across galactic deprojection, triaxiality, and Rybicki's cone of ignorance",
-      "Clear articulation of where photometry alone is underdetermined versus informative",
+      "Reviewing what astronomy already tells us about the limits of reconstructing galaxy shapes from images.",
+      "Clarifying what an image can tell us, and what it cannot determine on its own.",
     ],
   },
   {
     id: "h-2",
     tier: "foundation",
     code: "02",
-    title: "Mathematical & Conceptual Framing",
+    title: "Defining the problem clearly",
     summary:
-      "Structuring GALFOLD around an explicit forward-and-inverse formulation: separating intrinsic 3D density, viewing orientation, extinction, and instrumental nuisance so assumptions remain inspectable.",
+      "Describing how a galaxy’s true shape, viewing angle, dust, and telescope effects combine to create the image — and keeping these factors clear in the research.",
     deliverables: [
-      "Unified observer-frame coordinate and projection-integral conventions",
-      "Evaluation philosophy centered on uncertainty calibration and physical consistency rather than visual plausibility alone",
+      "A consistent way to describe galaxy orientation and how its light forms an image.",
+      "A testing approach that checks whether results are physically reasonable and whether uncertainty is reported honestly.",
     ],
   },
   {
     id: "h-3",
     tier: "preliminary",
     code: "03",
-    title: "Exploratory Synthetic Probes",
+    title: "Early tests with simplified examples",
     summary:
-      "Small-scale conceptual and computational experiments investigating how simplified 3D representations respond to projection, noise, and controlled morphological ambiguity.",
+      "Small experiments using computer-generated galaxies to see how viewing angle, noise, and different shapes affect the final image.",
     deliverables: [
-      "Controlled toy-geometry studies of single-view degeneracy and representation sensitivity",
-      "Qualitative inspection of failure modes where models collapse multi-modal posteriors",
+      "Testing how different 3D shapes can produce similar images.",
+      "Studying cases where a method overlooks possible alternatives and returns an overly simple answer.",
     ],
   },
   {
     id: "h-4",
     tier: "ongoing",
     code: "04",
-    title: "Simulation-Grounded Inference Pipelines",
+    title: "Building a workflow with galaxy simulations",
     summary:
-      "Developing reproducible synthetic data pipelines, richer 3D structural representations, and probabilistic conditioning schemes capable of expressing posterior uncertainty along the line of sight.",
+      "Building reusable tools to create images from simulated galaxies and explore which 3D structures could have produced them, while keeping track of uncertainty.",
     deliverables: [
-      "Multi-view synthetic projection workflows with configurable dust and PSF operators",
-      "Comparative investigation of volumetric, implicit, and component-based 3D parameterizations",
-      "Re-projection consistency checks paired with held-out 3D structural diagnostics",
+      "Creating simulated images from different angles, with adjustable dust and image blur.",
+      "Comparing different ways to represent a galaxy’s three-dimensional shape.",
+      "Checking whether a proposed 3D shape can reproduce the image and whether it matches reference simulation data it was not built from.",
     ],
   },
   {
     id: "h-5",
     tier: "objective",
     code: "05",
-    title: "Calibrated, Open 3D Structure Inference",
+    title: "Toward reliable 3D galaxy structure",
     summary:
-      "The long-term ambition: scientifically trustworthy, openly scrutinizable methods for inferring probabilistic 3D galactic structure from incomplete 2D observations — eventually tested across simulation suites and real-survey conditions.",
+      "The long-term goal is to develop reliable and openly testable methods that can explore the hidden 3D structure of galaxies from incomplete images, and eventually evaluate them with a wide range of simulations and real telescope data.",
     deliverables: [
-      "Cross-simulation generalization tests and transparent failure-mode reporting",
-      "Integration paths for auxiliary observables (e.g., multi-band color, kinematics where available)",
-      "Peer-reviewed publication and reproducible community benchmarks prior to any scientific claim",
+      "Testing across different simulations and clearly reporting where the method does not work.",
+      "Using other available information, such as images in different colours or measurements of motion.",
+      "Making methods and tests available for independent review before making scientific claims.",
     ],
   },
 ];
 
 export const NON_CLAIMS: string[] = [
-  "No completed, validated, or production-ready 3D galaxy reconstruction model is being announced.",
-  "No quantitative performance metrics, accuracy scores, or benchmark rankings are reported here.",
-  "No telescope survey validation, observational catalogue release, or real-galaxy inference is claimed.",
-  "No institutional endorsements, formal collaborations, grants, or peer-reviewed publications are asserted on this site.",
-  "Every galaxy, contour, and uncertainty envelope shown on this website is an original procedural or analytic illustration — never an output of a trained GALFOLD model.",
+  "GALFOLD does not yet have a completed and validated model for reconstructing galaxies in 3D.",
+  "No accuracy scores or benchmark results are being claimed.",
+  "The method has not yet been validated on real telescope surveys or used to publish 3D reconstructions of real galaxies.",
+  "This site does not claim institutional endorsement, formal partnerships, or peer-reviewed results.",
+  "The galaxy images and diagrams on this site are illustrations made for explanation. They are not real telescope observations or outputs from a trained GALFOLD model.",
 ];
 
 export const INQUIRY_TRACKS = [
   "Computational Astrophysics",
-  "Cosmological Simulations",
+  "Galaxy-formation simulations",
   "Inverse Problems & ML",
   "Scientific Visualisation",
   "Critical Review / Dialogue",

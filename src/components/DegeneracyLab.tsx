@@ -15,27 +15,27 @@ const HYPOTHESES: {
     code: "A",
     title: "A compact source",
     description:
-      "Most emitting material is concentrated around one depth. The source is narrow along the line of sight.",
+      "Most of the light comes from a relatively small region along the line of sight.",
     contributions: [0.03, 0.12, 0.70, 0.12, 0.03],
-    depthReading: "One concentrated layer",
+    depthReading: "One main region",
   },
   {
     id: "separated",
     code: "B",
     title: "Two separated layers",
     description:
-      "Two distinct components sit at different distances. Their contributions add along the same sightline.",
+      "The light mainly comes from two regions at different distances, but both contribute to the same image point.",
     contributions: [0.42, 0.04, 0.08, 0.04, 0.42],
-    depthReading: "Two separated components",
+    depthReading: "Two separate regions",
   },
   {
     id: "extended",
     code: "C",
     title: "An extended distribution",
     description:
-      "Emitting material is spread across a broad range of depths rather than concentrated in one place.",
+      "The light comes from material spread across a wider range of distances.",
     contributions: [0.20, 0.20, 0.20, 0.20, 0.20],
-    depthReading: "Broad depth distribution",
+    depthReading: "Spread-out material",
   },
 ];
 
@@ -71,14 +71,10 @@ export function DegeneracyLab(_props: { polarity: "positive" | "negative" }) {
           </div>
           <div className="lg:col-span-5 space-y-3 text-[14.5px] leading-relaxed text-[var(--ink-secondary)]">
             <p>
-              A detector records the light arriving from an angular position,
-              not the distance of every emitting star along that direction.
-              Contributions from different depths accumulate into one measured
-              value.
+              A telescope records how much light arrives from a direction, but not the exact distance of every star or region that produced it. Light from different depths is combined into one image value.
             </p>
             <p>
-              Select a possible depth arrangement. The structures differ, but
-              their idealized integrated brightness is held equal by design.
+              Choose one of the simplified arrangements. Each has a different hidden structure, but all are designed to produce the same total brightness.
             </p>
           </div>
         </div>
@@ -86,7 +82,7 @@ export function DegeneracyLab(_props: { polarity: "positive" | "negative" }) {
         <div className="mt-12 grid grid-cols-1 gap-8 lg:grid-cols-12">
           <div className="lg:col-span-4 space-y-3">
             <div className="font-telemetry text-[10px] uppercase tracking-[0.16em] text-[var(--ink-muted)]">
-              Possible three-dimensional arrangements
+              Possible arrangements in depth
             </div>
             {HYPOTHESES.map((hypothesis) => {
               const active = hypothesis.id === selectedId;
@@ -128,7 +124,7 @@ export function DegeneracyLab(_props: { polarity: "positive" | "negative" }) {
                   {selected.code} / {selected.depthReading}
                 </div>
                 <h3 className="mt-2 font-serif text-2xl text-[var(--ink)]">
-                  A different hidden arrangement along the same sightline
+                  A different arrangement behind the same image point
                 </h3>
               </div>
               <div className="font-telemetry text-[10px] uppercase tracking-[0.12em] text-[var(--signal)]">
@@ -193,11 +189,10 @@ export function DegeneracyLab(_props: { polarity: "positive" | "negative" }) {
             <div className="mt-2 grid grid-cols-1 gap-4 border-t border-[var(--rule)] pt-5 sm:grid-cols-[1fr_auto] sm:items-center">
               <div>
                 <div className="font-telemetry text-[9.5px] uppercase tracking-[0.14em] text-[var(--ink-muted)]">
-                  What the idealized detector receives
+                  What the telescope records
                 </div>
                 <p className="mt-1 text-[13px] leading-relaxed text-[var(--ink-secondary)]">
-                  The contributions are summed. Their depth ordering and
-                  separation are not preserved in that single integrated value.
+                  The light from all positions is added together. The image keeps the total brightness, but not the order or separation of the material that produced it.
                 </p>
               </div>
               <div className="border border-[var(--signal)] px-5 py-3 text-center">

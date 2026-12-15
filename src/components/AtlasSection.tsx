@@ -130,10 +130,7 @@ export function AtlasSection({
               <em className="italic text-[var(--accent)]">possible forms.</em>
             </h2>
             <p className="mt-3 text-[13.5px] leading-relaxed text-[var(--ink-secondary)]">
-              Galaxies do not share one geometry. Disks, spheroids, bars, warps,
-              and tidal structures can project into overlapping two-dimensional
-              appearances. Select a specimen to see how its illustrative
-              three-dimensional geometry changes with viewing direction.
+              Galaxies come in many shapes. From our viewpoint, different structures can sometimes look surprisingly alike. Choose one of the examples to see how its appearance changes as you view it from different angles.
             </p>
 
             <div
@@ -201,7 +198,7 @@ export function AtlasSection({
               <div className="grid grid-cols-1 gap-3 hairline-t pt-3.5 text-[12.5px] leading-relaxed">
                 <p>
                   <span className="font-telemetry text-[9.5px] uppercase tracking-[0.14em] text-[var(--ink-muted)]">
-                    Hidden in 2D ·{" "}
+                    Not obvious in the image · {" "}
                   </span>
                   <span className="text-[var(--ink-secondary)]">
                     {activePlate.hiddenFeature}
@@ -209,7 +206,7 @@ export function AtlasSection({
                 </p>
                 <p>
                   <span className="font-telemetry text-[9.5px] uppercase tracking-[0.14em] text-[var(--signal)]">
-                    Inference challenge ·{" "}
+                    What makes it hard to tell · {" "}
                   </span>
                   <span className="text-[var(--ink-secondary)]">
                     {activePlate.inferenceChallenge}
@@ -307,7 +304,7 @@ export function AtlasSection({
                 className="pointer-events-none relative flex flex-1 items-end justify-center pb-4"
               >
                 <div className="mx-4 max-w-md text-center font-telemetry text-[9px] uppercase tracking-[0.16em] text-[var(--ink-muted)]">
-                  Drag to rotate · Procedural 3D tracers · Not observational data
+                  Drag to rotate · Illustrative 3D model · Not telescope data
                 </div>
               </div>
 
@@ -320,8 +317,7 @@ export function AtlasSection({
               >
                 <p className="text-[12.5px] leading-relaxed text-[var(--ink-secondary)]">
                   {PRESETS.find((preset) => preset.id === controls.preset)?.explanation}
-                  {" "}The geometry is a teaching illustration, not a synthetic
-                  observation or trained reconstruction.
+                  {" "}This is an illustrative model for learning, not a real galaxy image or a result produced by a trained GALFOLD model.
                 </p>
               </div>
             </div>

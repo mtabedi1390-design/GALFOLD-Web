@@ -26,28 +26,20 @@ export function MethodSection() {
             </h2>
           </div>
           <p className="lg:col-span-5 text-[14.5px] leading-relaxed text-[var(--ink-secondary)]">
-            The forward problem asks what an instrument would record if the
-            intrinsic three-dimensional source were known. The inverse problem
-            starts from the recorded images and asks which three-dimensional
-            sources remain plausible. The two directions must be designed and
-            evaluated together.
+            First, we ask how a known three-dimensional galaxy would look through a telescope. Then we work backwards: given the image, what possible three-dimensional structures could have produced it? Looking at both directions helps keep proposed explanations connected to real observations.
           </p>
         </div>
 
         <div className="mt-12 grid grid-cols-1 gap-5 md:grid-cols-2">
           <article className="reticle-frame hairline-box bg-[var(--surface)] p-6 sm:p-8">
             <div className="font-telemetry text-[9.5px] uppercase tracking-[0.16em] text-[var(--accent)]">
-              Forward process · 3D → 2D
+              How a 3D galaxy becomes an image · 3D → 2D
             </div>
             <h3 className="mt-3 font-serif text-3xl text-[var(--ink)]">
               Known structure, predicted observation
             </h3>
             <p className="mt-3 text-[14px] leading-relaxed text-[var(--ink-secondary)]">
-              Begin with a stellar emissivity distribution, viewing orientation,
-              and wavelength band. Light accumulates along each line of sight;
-              dust changes the signal; a telescope blurs and samples it; detector
-              noise, masks, and background affect the final image. This is the
-              route from a 3D source to a synthetic observation.
+              Start with a model galaxy and choose the direction from which it is viewed. Light from different parts of the galaxy combines, dust changes what reaches us, and the telescope and detector affect the final image. This is how a three-dimensional source becomes a two-dimensional observation.
             </p>
             <div className="mt-6 border-l-2 border-[var(--accent)] bg-[var(--surface-elevated)] px-4 py-4">
               <div className="font-telemetry text-[9px] uppercase tracking-[0.12em] text-[var(--ink-muted)]">
@@ -57,28 +49,20 @@ export function MethodSection() {
                 D<sub>b</sub> = M<sub>b</sub>[K<sub>b</sub> * I<sub>b</sub>] + ε<sub>b</sub>
               </div>
               <p className="mt-2 text-[12px] leading-relaxed text-[var(--ink-secondary)]">
-                K is the band-dependent point-spread function, M represents
-                pixel sampling and masks, and ε collects measurement noise and
-                residual background. This expression defines a modeling
-                framework; it does not claim that every instrument effect is
-                already implemented in GALFOLD.
+                The terms represent the telescope’s effect on image sharpness, the way the detector records pixels, and possible noise or background interference. This is a simplified guide to the process, not a claim that every telescope effect is already modeled in GALFOLD.
               </p>
             </div>
           </article>
 
           <article className="reticle-frame hairline-box bg-[var(--surface)] p-6 sm:p-8">
             <div className="font-telemetry text-[9.5px] uppercase tracking-[0.16em] text-[var(--signal)]">
-              Inverse problem · 2D → 3D
+              Working back from an image · 2D → 3D
             </div>
             <h3 className="mt-3 font-serif text-3xl text-[var(--ink)]">
               Observed image, several possible explanations
             </h3>
             <p className="mt-3 text-[14px] leading-relaxed text-[var(--ink-secondary)]">
-              A single image generally does not determine one unique intrinsic
-              volume. The target is therefore a conditional distribution over
-              plausible structures and viewing parameters. Physical and
-              simulation-derived priors can constrain that distribution, while
-              multiple bands or auxiliary measurements may add information.
+              One image usually cannot tell us exactly what a galaxy looks like in three dimensions. Several different structures may fit the same view. The goal is to compare the possibilities, keep track of uncertainty, and use physical knowledge, simulations, and other available observations to narrow them down.
             </p>
             <div className="mt-6 border-l-2 border-[var(--signal)] bg-[var(--surface-elevated)] px-4 py-4">
               <div className="font-telemetry text-[9px] uppercase tracking-[0.12em] text-[var(--ink-muted)]">
@@ -88,10 +72,7 @@ export function MethodSection() {
                 p(X, Ω | D) ∝ p(D | X, Ω) p(X, Ω)
               </div>
               <p className="mt-2 text-[12px] leading-relaxed text-[var(--ink-secondary)]">
-                X denotes intrinsic structure, Ω its viewing geometry, and D
-                the observed multi-band data. Identifiability, calibration,
-                and robustness beyond the training distribution remain open
-                research questions.
+                The expression describes the project’s goal: compare possible galaxy structures with the images we have. How reliably this can be done, and how well it works on galaxies unlike those used in development, remain open research questions.
               </p>
             </div>
           </article>
@@ -101,14 +82,14 @@ export function MethodSection() {
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
               <div className="font-telemetry text-[9.5px] uppercase tracking-[0.16em] text-[var(--accent)]">
-                Research pipeline
+                How the research is organized
               </div>
               <h3 className="mt-2 font-serif text-3xl text-[var(--ink)]">
-                Five coupled stages
+                Five connected stages
               </h3>
             </div>
             <span className="font-telemetry text-[9px] uppercase tracking-[0.14em] text-[var(--ink-muted)]">
-              Conceptual research architecture
+              A simplified overview of the approach
             </span>
           </div>
 
@@ -150,10 +131,10 @@ export function MethodSection() {
         <div className="mt-20">
           <div className="flex flex-wrap items-baseline justify-between gap-3 pb-5">
             <h3 className="font-serif text-3xl text-[var(--ink)]">
-              Data &amp; computational foundations
+              Data and computing foundations
             </h3>
             <span className="font-telemetry text-[9.5px] uppercase tracking-[0.15em] text-[var(--ink-muted)]">
-              Scope and limitations
+              What these areas contribute and where limits remain
             </span>
           </div>
 
@@ -161,11 +142,11 @@ export function MethodSection() {
             <table className="w-full min-w-[780px] border-collapse text-left">
               <thead>
                 <tr className="hairline-b font-telemetry text-[9.5px] uppercase tracking-[0.15em] text-[var(--ink-muted)]">
-                  <th className="py-3.5 pr-5 font-normal">Domain</th>
-                  <th className="py-3.5 pr-5 font-normal">Role in research</th>
-                  <th className="py-3.5 pr-5 font-normal">Representative scope</th>
+                  <th className="py-3.5 pr-5 font-normal">Area</th>
+                  <th className="py-3.5 pr-5 font-normal">How it helps</th>
+                  <th className="py-3.5 pr-5 font-normal">Examples</th>
                   <th className="py-3.5 pr-5 font-normal">Status</th>
-                  <th className="py-3.5 font-normal">Limitation / caveat</th>
+                  <th className="py-3.5 font-normal">What remains limited</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[var(--rule)] text-[13px] leading-relaxed">

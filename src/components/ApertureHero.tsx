@@ -152,9 +152,7 @@ export function ApertureHero({
               transition: "opacity 700ms ease",
             }}
           >
-            An ongoing computational astrophysics initiative exploring how hidden
-            three-dimensional galactic structure might be inferred from incomplete
-            two-dimensional observations.
+            GALFOLD explores what images of galaxies can reveal — and what they leave hidden — about the galaxies’ full three-dimensional structure.
           </p>
         </div>
 
@@ -172,7 +170,7 @@ export function ApertureHero({
                 I(x, y) = ∫ ρ(x, y, z) · e⁻ᵀ dz
               </p>
               <p className="mt-1.5 font-serif text-xl leading-snug text-[var(--ink)] sm:text-2xl">
-                Along every pixel, an entire column of starlight folds into one brightness.
+                Each image point combines light from many places along a galaxy’s depth.
               </p>
             </div>
 
@@ -184,7 +182,7 @@ export function ApertureHero({
               }}
             >
               <p className="font-telemetry text-[10px] uppercase tracking-[0.18em] text-[var(--accent)]">
-                Projection Null-Space
+                What the image leaves unseen
               </p>
               <p className="mt-1.5 font-serif text-xl leading-snug text-[var(--ink)] sm:text-2xl">
                 What rests on the glass plate is observed. What lifts off it is inferred.

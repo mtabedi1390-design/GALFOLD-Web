@@ -89,10 +89,7 @@ export function ColloquiumSection() {
               <em className="italic text-[var(--accent)]">dialogue.</em>
             </h2>
             <p className="text-[15px] leading-[1.75] text-[var(--ink-secondary)]">
-              GALFOLD welcomes correspondence, technical feedback, critical
-              review, and collaboration discussions across computational
-              astrophysics, galaxy formation, inverse problems, geometric
-              learning, and scientific computing.
+              GALFOLD welcomes questions, suggestions, constructive criticism, and opportunities to work together. We are interested in conversations with people working in astronomy, physics, computing, machine learning, and related fields.
             </p>
 
             <div className="hairline-t pt-5 space-y-4">
@@ -134,7 +131,7 @@ export function ColloquiumSection() {
 
             <div className="hairline-t pt-5 space-y-3">
               <div className="font-telemetry text-[9.5px] uppercase tracking-[0.16em] text-[var(--ink-muted)]">
-                Areas of conversation
+                Topics we are interested in
               </div>
               <div className="flex flex-wrap gap-x-4 gap-y-1.5 font-serif text-lg text-[var(--ink)]">
                 {INQUIRY_TRACKS.map((item, index) => (
@@ -321,8 +318,8 @@ export function ColloquiumSection() {
             </div>
 
             <div className="md:col-span-4 space-y-2 font-telemetry text-[9.5px] uppercase tracking-[0.14em] text-[var(--ink-muted)]">
-              <div>Colophon · Interactive research monograph</div>
-              <div>Graphics · Procedural WebGL and schematic diagrams</div>
+              <div>About this site · Interactive research presentation</div>
+              <div>Visuals · Illustrative 3D graphics and explanatory diagrams</div>
               <a href={RESEARCH_REPO} target="_blank" rel="noreferrer" className="inline-flex text-[var(--accent)] hover:text-[var(--ink)]">
                 Scientific repository ↗
               </a>

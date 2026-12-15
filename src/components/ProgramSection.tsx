@@ -11,7 +11,7 @@ export function ProgramSection() {
       <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-14 xl:pl-24">
         <div className="flex flex-wrap items-center justify-between gap-3 hairline-t pt-5 font-telemetry text-[10px] uppercase tracking-[0.18em] text-[var(--ink-muted)]">
           <span>05 · PROGRAM — RESEARCH STATUS &amp; OPEN OBJECTIVES</span>
-          <span>Qualitative status, not performance claims</span>
+          <span>Current stage, not performance claims</span>
         </div>
 
         <div className="mt-12 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-end">
@@ -26,10 +26,7 @@ export function ProgramSection() {
             </h2>
           </div>
           <p className="lg:col-span-5 text-[14.5px] leading-relaxed text-[var(--ink-secondary)]">
-            GALFOLD distinguishes established projection geometry from data
-            foundations, exploratory implementation, and longer-term inference
-            objectives. The stages below are qualitative: scientific validation
-            must precede accuracy or performance claims.
+            GALFOLD is being developed step by step. Some parts are grounded in established science, some are early tools and experiments, and others remain longer-term goals. We will make claims about accuracy or performance only after careful scientific testing.
           </p>
         </div>
 
@@ -55,7 +52,7 @@ export function ProgramSection() {
               </div>
               <div className="lg:col-span-4">
                 <div className="font-telemetry text-[9.5px] uppercase tracking-[0.15em] text-[var(--ink-muted)]">
-                  Focus areas
+                  What this stage includes
                 </div>
                 <ul className="mt-2.5 space-y-2 text-[13px] leading-relaxed text-[var(--ink-secondary)]">
                   {entry.deliverables.map((item) => (
@@ -77,30 +74,21 @@ export function ProgramSection() {
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
             <div className="lg:col-span-4">
               <div className="font-telemetry text-[10px] uppercase tracking-[0.18em] text-[var(--signal)]">
-                Simulation data foundation
+                A starting point from galaxy simulations
               </div>
               <h3 className="mt-2 font-serif text-3xl leading-tight text-[var(--ink)]">
-                From a reference galaxy to a research dataset.
+                Using a simulated galaxy as a reference.
               </h3>
               <p className="mt-3 text-[13px] leading-relaxed text-[var(--ink-muted)]">
-                Simulation data expose intrinsic three-dimensional structures
-                that cannot be measured directly from a single projected image.
+                Computer simulations let researchers study a galaxy’s full three-dimensional structure — something a single telescope image cannot show directly.
               </p>
             </div>
             <div className="lg:col-span-8 space-y-4 text-[13.5px] leading-relaxed text-[var(--ink-secondary)]">
               <p>
-                An initial canonical reference extraction has been prepared
-                from IllustrisTNG TNG50-1 at snapshot 99, with associated
-                volumetric fields for controlled projection work. This is a
-                concrete data foundation for developing and testing the
-                forward pipeline.
+                An initial reference dataset has been prepared from the IllustrisTNG TNG50-1 simulation. It contains a galaxy’s three-dimensional structure and related data, allowing us to create and study images of that galaxy from different viewpoints.
               </p>
               <p>
-                It is one reference target, not a representative galaxy
-                population, trained inference model, benchmark result, or
-                observational validation. Broader galaxy coverage, projection
-                diversity, held-out evaluation, and uncertainty calibration
-                remain open work.
+                This is one simulated galaxy, not a sample of the wider galaxy population. It is a starting point for building the research workflow — not a finished model, a performance result, or a test against real telescope observations. Expanding the dataset and testing the method remain important next steps.
               </p>
               <a
                 href="https://www.tng-project.org/data/"
@@ -118,15 +106,14 @@ export function ProgramSection() {
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
             <div className="lg:col-span-4">
               <div className="font-telemetry text-[10px] uppercase tracking-[0.18em] text-[var(--dust)]">
-                Scientific restraint register
+                Current limits
               </div>
               <h3 className="mt-2 font-serif text-3xl leading-tight text-[var(--ink)]">
                 What GALFOLD does{" "}
                 <em className="italic text-[var(--ink-secondary)]">not</em> yet claim.
               </h3>
               <p className="mt-3 text-[13px] leading-relaxed text-[var(--ink-muted)]">
-                Credibility requires stating the limits of current work with
-                the same precision as the long-term ambition.
+                It is important to be clear about what has been built so far and what still needs to be tested.
               </p>
             </div>
             <ul className="lg:col-span-8 divide-y divide-[var(--rule)]">
