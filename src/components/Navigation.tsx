@@ -208,7 +208,15 @@ export function Navigation({
         aria-label="Meridian chapter scale"
         className="fixed left-3 top-1/2 z-20 hidden -translate-y-1/2 xl:flex flex-col items-start pointer-events-auto"
       >
-        <div\n          className="relative flex flex-col gap-3 pl-3 pr-2.5 py-3 rounded-sm border"\n          style={{\n            backgroundColor: "var(--surface-veil)",\n            borderColor: "var(--rule)",\n            backdropFilter: "blur(14px)",\n            WebkitBackdropFilter: "blur(14px)",\n          }}\n        >
+        <div
+          className="relative flex flex-col gap-3 pl-3 pr-2.5 py-3 rounded-sm border"
+          style={{
+            backgroundColor: "var(--surface-veil)",
+            borderColor: "var(--rule)",
+            backdropFilter: "blur(14px)",
+            WebkitBackdropFilter: "blur(14px)",
+          }}
+        >
           {/* Continuous meridian rule + responsive vernier needle */}
           <div
             className="absolute left-0 top-1.5 bottom-1.5 w-px"
