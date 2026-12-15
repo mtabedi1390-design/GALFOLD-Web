@@ -106,7 +106,7 @@ export function ApertureHero({
         />
 
         {/* Upper hairline metadata — single quiet line */}
-        <div className="relative z-10 mx-auto flex w-full max-w-[1440px] items-center justify-between pt-2 font-telemetry text-[10px] uppercase tracking-[0.18em] text-[var(--ink-muted)]">
+        <div className="relative z-10 mx-auto flex w-full max-w-[1440px] items-center justify-between pt-2 xl:pl-24 font-telemetry text-[10px] uppercase tracking-[0.18em] text-[var(--ink-muted)]">
           <span>00 · APERTURE</span>
           <span className="hidden sm:inline">
             {fold < 0.08
@@ -159,7 +159,7 @@ export function ApertureHero({
         </div>
 
         {/* Phase-shifting editorial caption (emerges cleanly as wordmark recedes) */}
-        <div className="pointer-events-none relative z-10 mx-auto w-full max-w-[1440px]">
+        <div className="pointer-events-none relative z-10 mx-auto w-full max-w-[1440px] xl:pl-24">
           <div className="relative h-20 sm:h-16">
             <div
               className="absolute bottom-0 left-0 max-w-md transition-all duration-500"
