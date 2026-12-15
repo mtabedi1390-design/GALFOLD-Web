@@ -119,22 +119,31 @@ export function App() {
     }
   }, [activeChapter, manualHeroFold]);
 
-  // Keyboard shortcuts: [P] polarity toggle, [F] 2D/3D fold toggle
+  // Keyboard shortcuts: [P] polarity toggle, [F] 2D/3D fold toggle.
+  // Keep F available when the optical range input itself has focus.
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
+      if (e.repeat) return;
+
       const target = e.target as HTMLElement | null;
-      if (
-        target &&
-        (target.tagName === "INPUT" ||
+      const inputType =
+        target?.tagName === "INPUT"
+          ? (target as HTMLInputElement).type
+          : "";
+      const isTyping =
+        !!target &&
+        ((target.tagName === "INPUT" && inputType !== "range") ||
           target.tagName === "TEXTAREA" ||
           target.tagName === "SELECT" ||
-          target.isContentEditable)
-      ) {
-        return;
-      }
+          target.isContentEditable);
+
+      if (isTyping) return;
+
       if (e.key === "p" || e.key === "P") {
+        e.preventDefault();
         setPolarity((v) => (v === "positive" ? "negative" : "positive"));
       } else if (e.key === "f" || e.key === "F") {
+        e.preventDefault();
         if (activeChapter === "atlas") {
           setAtlas((prev) => ({
             ...prev,
