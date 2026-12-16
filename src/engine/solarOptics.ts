@@ -347,7 +347,7 @@ export function createSolarOptics(
     // Resolve the actual hero wordmark bounds every frame so the source follows
     // its responsive layout, entrance and scroll-linked position.
     activeCamera.updateMatrixWorld(true);
-    const wordmark = document.querySelector<HTMLElement>("[data-galfold-wordmark]");
+    const wordmark = document.querySelector("[data-galfold-final-panel]") ?? document.querySelector<HTMLElement>("[data-galfold-wordmark]");
     const wordmarkRect = wordmark?.getBoundingClientRect();
     const hasWordmarkRect = !!wordmarkRect && wordmarkRect.width > 0 && wordmarkRect.height > 0;
 
