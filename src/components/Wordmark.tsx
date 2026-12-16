@@ -143,6 +143,7 @@ export function GalfoldDisplayWordmark({
       data-polarity={polarity}
       data-fold={f.toFixed(3)}
       data-reveal={t.toFixed(3)}
+      data-galfold-wordmark=""
     >
       {/* The original faint 2D sky-plane echo remains behind the hinged letters. */}
       <svg
