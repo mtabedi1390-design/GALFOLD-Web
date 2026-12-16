@@ -167,6 +167,7 @@ function makeAnamorphicTexture(): THREE.CanvasTexture {
 }
 
 export interface SolarOpticsController {
+  setSize(width: number, height: number): void;
   update(input: SolarOpticsUpdate): void;
   render(deltaTime: number): void;
   dispose(): void;
@@ -435,6 +436,9 @@ export function createSolarOptics(
   };
 
   return {
+    setSize(width: number, height: number) {
+      composer.setSize(width, height);
+    },
     update,
     render(deltaTime: number) {
       composer.render(deltaTime);
