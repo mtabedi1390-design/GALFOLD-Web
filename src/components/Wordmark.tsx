@@ -1,4 +1,4 @@
-import { useId, type CSSProperties } from "react";
+import type { CSSProperties } from "react";
 import { GALFOLD_V4_WORD_PATH } from "./brandHeroPaths";
 
 type Polarity = "positive" | "negative";
@@ -95,15 +95,9 @@ export function GalfoldDisplayWordmark({
   const scale = 0.965 + t * 0.035;
   const blur = reducedMotion ? 0 : (1 - t) * 7;
 
-  const reactId = useId().replace(/:/g, "");
-  const maskId = `galfold-word-mask-${reactId}`;
-  const shineId = `galfold-word-shine-${reactId}`;
-
   const galStyle: CSSProperties = {
     opacity: t,
-    filter: blur > 0.05
-      ? `blur(${blur.toFixed(2)}px) drop-shadow(0 5px 12px rgba(0,0,0,0.16))`
-      : "drop-shadow(0 5px 12px rgba(0,0,0,0.16))",
+    filter: blur > 0.05 ? `blur(${blur.toFixed(2)}px)` : "none",
     transformOrigin: "100% 50%",
     transform: reducedMotion
       ? "none"
@@ -117,9 +111,7 @@ export function GalfoldDisplayWordmark({
 
   const foldStyle: CSSProperties = {
     opacity: t,
-    filter: blur > 0.05
-      ? `blur(${blur.toFixed(2)}px) drop-shadow(0 5px 12px rgba(0,0,0,0.16))`
-      : "drop-shadow(0 5px 12px rgba(0,0,0,0.16))",
+    filter: blur > 0.05 ? `blur(${blur.toFixed(2)}px)` : "none",
     transformOrigin: "0% 50%",
     transform: reducedMotion
       ? "none"
@@ -143,23 +135,7 @@ export function GalfoldDisplayWordmark({
       data-polarity={polarity}
       data-fold={f.toFixed(3)}
       data-reveal={t.toFixed(3)}
-      data-galfold-wordmark=""
     >
-      {/* The original faint 2D sky-plane echo remains behind the hinged letters. */}
-      <svg
-        viewBox="90 100 2380 450"
-        className="pointer-events-none absolute inset-0 h-full w-full"
-        style={{
-          color: "var(--accent)",
-          opacity: reducedMotion ? 0 : f * 0.22 * t,
-          transform: `translate3d(0, ${f * 15}px, -32px) scaleY(${1 - f * 0.12})`,
-        }}
-        aria-hidden="true"
-        focusable="false"
-      >
-        <path d={GALFOLD_V4_WORD_PATH} fill="currentColor" />
-      </svg>
-
       <h1
         className="relative m-0 flex h-full w-full items-center"
         style={{ transformStyle: "preserve-3d" }}
@@ -188,7 +164,6 @@ export function GalfoldDisplayWordmark({
             viewBox="1145 100 1325 450"
             className="block h-full w-full overflow-hidden"
             style={foldStyle}
-            data-galfold-final-panel=""
             aria-hidden="true"
             focusable="false"
           >
@@ -196,69 +171,8 @@ export function GalfoldDisplayWordmark({
           </svg>
         </div>
 
-        {/* A single optical seam makes the two panels read as one instrument. */}
-        <span
-          aria-hidden="true"
-          className="pointer-events-none absolute top-0 bottom-0 w-px"
-          style={{
-            left: `${(1055 / 2380) * 100}%`,
-            background:
-              "linear-gradient(180deg, transparent 0%, var(--accent) 24%, var(--accent) 76%, transparent 100%)",
-            opacity: 0.2 + f * 0.72,
-            transform: `scaleY(${0.72 + f * 0.38})`,
-            filter: f > 0.04 ? `drop-shadow(0 0 ${3 + f * 8}px var(--accent))` : undefined,
-          }}
-        />
       </h1>
 
-      {/* One narrow light pass, masked to the exact letter silhouettes.
-          It adds a premium optical reveal without rendering a second wordmark. */}
-      {!reducedMotion && (
-        <svg
-          viewBox="90 100 2380 450"
-          className="pointer-events-none absolute inset-0 z-10 h-full w-full"
-          style={{ opacity: t * 0.82 }}
-          aria-hidden="true"
-          focusable="false"
-        >
-          <defs>
-            <mask
-              id={maskId}
-              maskUnits="userSpaceOnUse"
-              x="90"
-              y="100"
-              width="2380"
-              height="450"
-            >
-              <path d={GALFOLD_V4_WORD_PATH} fill="#fff" />
-            </mask>
-            <linearGradient id={shineId} x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stopColor="#fff" stopOpacity="0" />
-              <stop offset="34%" stopColor="var(--accent)" stopOpacity="0.08" />
-              <stop offset="52%" stopColor="#fff" stopOpacity="0.58" />
-              <stop offset="66%" stopColor="var(--accent)" stopOpacity="0.2" />
-              <stop offset="100%" stopColor="#fff" stopOpacity="0" />
-            </linearGradient>
-          </defs>
-          <rect
-            x="-760"
-            y="70"
-            width="700"
-            height="520"
-            fill={`url(#${shineId})`}
-            mask={`url(#${maskId})`}
-          >
-            <animate
-              attributeName="x"
-              from="-760"
-              to="2500"
-              dur="2.15s"
-              begin="0.86s"
-              fill="freeze"
-            />
-          </rect>
-        </svg>
-      )}
     </div>
   );
 }
