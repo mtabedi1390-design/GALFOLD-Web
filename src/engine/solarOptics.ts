@@ -1,6 +1,5 @@
 import * as THREE from "three";
 import {
-  BloomEffect,
   EffectComposer,
   EffectPass,
   GodRaysEffect,
@@ -192,7 +191,7 @@ export function createSolarOptics(
     map: glowTexture,
     color: 0xffe5c1,
     transparent: true,
-    opacity: 0.86,
+    opacity: 0.34,
     depthTest: true,
     depthWrite: false,
     blending: THREE.AdditiveBlending,
@@ -239,10 +238,9 @@ export function createSolarOptics(
   scene.add(rim);
 
   const ghosts = [
-    { axis: 0.32, size: 0.052, opacity: 0.2, tint: 0xe9e0cf, rotation: 0.12 },
-    { axis: 0.7, size: 0.086, opacity: 0.12, tint: 0xc5d7d2, rotation: -0.18 },
-    { axis: 1.08, size: 0.042, opacity: 0.16, tint: 0xf1d4b0, rotation: 0.22 },
-    { axis: 1.46, size: 0.105, opacity: 0.075, tint: 0xd4ded7, rotation: -0.1 },
+    { axis: 0.32, size: 0.044, opacity: 0.075, tint: 0xe9e0cf, rotation: 0.12 },
+    { axis: 0.7, size: 0.068, opacity: 0.045, tint: 0xc5d7d2, rotation: -0.18 },
+    { axis: 1.08, size: 0.036, opacity: 0.055, tint: 0xf1d4b0, rotation: 0.22 },
   ] as const;
 
   const ghostSprites = ghosts.map((ghost) => {
@@ -268,7 +266,7 @@ export function createSolarOptics(
     map: streakTexture,
     color: 0xffe6c8,
     transparent: true,
-    opacity: 0.13,
+    opacity: 0.055,
     depthTest: false,
     depthWrite: false,
     blending: THREE.AdditiveBlending,
@@ -281,27 +279,17 @@ export function createSolarOptics(
   scene.add(streak);
 
   const godRays = new GodRaysEffect(camera, source, {
-    samples: isMobile ? 24 : 46,
+    samples: isMobile ? 20 : 36,
     density: 0.94,
-    decay: 0.955,
-    weight: 0.11,
-    exposure: 0.15,
-    clampMax: 0.72,
-    resolutionScale: isMobile ? 0.32 : 0.46,
+    decay: 0.97,
+    weight: 0.022,
+    exposure: 0.035,
+    clampMax: 0.2,
+    resolutionScale: isMobile ? 0.28 : 0.36,
     blur: true,
     kernelSize: KernelSize.MEDIUM,
   });
   const godRaysPass = new EffectPass(camera, godRays);
-
-  const bloom = new BloomEffect({
-    luminanceThreshold: 0.82,
-    luminanceSmoothing: 0.16,
-    intensity: 0.34,
-    radius: 0.72,
-    levels: isMobile ? 5 : 6,
-    mipmapBlur: true,
-  });
-  const bloomPass = new EffectPass(camera, bloom);
 
   const supportsHalfFloat =
     renderer.capabilities.isWebGL2 &&
@@ -316,7 +304,6 @@ export function createSolarOptics(
   });
   composer.addPass(new RenderPass(scene, camera));
   composer.addPass(godRaysPass);
-  composer.addPass(bloomPass);
 
   const sourceNdc = new THREE.Vector2();
   const occluderNdc = new THREE.Vector2();
@@ -330,7 +317,6 @@ export function createSolarOptics(
     height,
   }: SolarOpticsUpdate) => {
     godRaysPass.enabled = active;
-    bloomPass.enabled = active;
 
     source.visible = active;
     occluder.visible = active;
@@ -376,7 +362,7 @@ export function createSolarOptics(
       sourceNdc.x,
       sourceNdc.y,
       SOURCE_DEPTH,
-      0.044,
+      0.018,
     );
     const occluderRadius = worldRadiusFromNdc(
       activeCamera,
@@ -433,12 +419,11 @@ export function createSolarOptics(
       sprite.material.opacity = ghost.opacity * ghostOpacityScale;
     });
 
-    sourceMaterial.opacity = 0.76 + fold * 0.16;
+    sourceMaterial.opacity = 0.3 + fold * 0.1;
     sourceMaterial.color.set(polarity > 0.5 ? 0xffd9ad : 0xffedda);
-    rimMaterial.opacity = (0.22 + fold * 0.12) * (polarity > 0.5 ? 0.55 : 1);
-    godRays.godRaysMaterial.exposure = 0.105 + fold * 0.055;
-    godRays.godRaysMaterial.weight = 0.075 + fold * 0.045;
-    bloom.intensity = 0.24 + fold * 0.12;
+    rimMaterial.opacity = (0.11 + fold * 0.055) * (polarity > 0.5 ? 0.45 : 1);
+    godRays.godRaysMaterial.exposure = 0.024 + fold * 0.014;
+    godRays.godRaysMaterial.weight = 0.014 + fold * 0.009;
   };
 
   return {
