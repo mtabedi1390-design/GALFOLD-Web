@@ -188,6 +188,7 @@ export function GalfoldDisplayWordmark({
             viewBox="1145 100 1325 450"
             className="block h-full w-full overflow-hidden"
             style={foldStyle}
+            data-galfold-final-panel=""
             aria-hidden="true"
             focusable="false"
           >
