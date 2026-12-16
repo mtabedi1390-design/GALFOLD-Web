@@ -100,16 +100,6 @@ export function ApertureHero({
         }}
         style={{ cursor: "grab" }}
       >
-        {/* Subtle edge vignette to anchor typography without hiding the galaxy */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0"
-          style={{
-            background:
-              "radial-gradient(ellipse 70% 64% at 50% 60%, transparent 34%, rgba(var(--bg-rgb), 0.56) 100%)",
-          }}
-        />
-
         {/* Upper hairline metadata — single quiet line */}
         <div className="relative z-10 mx-auto flex w-full max-w-[1440px] items-center justify-between pt-2 font-telemetry text-[10px] uppercase tracking-[0.18em] text-[var(--ink-muted)]">
           <span>00 · APERTURE</span>
@@ -131,15 +121,6 @@ export function ApertureHero({
             transform: `translate3d(0, ${wordmarkLift}px, 0)`,
           }}
         >
-          {/* Soft local contrast halo strictly behind wordmark */}
-          <div
-            aria-hidden="true"
-            className="absolute -inset-x-12 -inset-y-6 -z-10"
-            style={{
-              background:
-                "radial-gradient(ellipse 58% 64% at 50% 44%, rgba(var(--bg-rgb), 0.68) 0%, transparent 100%)",
-            }}
-          />
           <GalfoldDisplayWordmark fold={fold} reveal={reveal} polarity={polarity} reducedMotion={reducedMotion} />
         </div>
 
