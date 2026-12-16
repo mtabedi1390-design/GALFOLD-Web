@@ -93,33 +93,29 @@ export function GalfoldDisplayWordmark({
   const outward = reducedMotion ? 0 : (1 - t) * 66 + f * 9;
   const hingeDegrees = reducedMotion ? 0 : (1 - t) * 11 + f * 3.5;
   const scale = 0.965 + t * 0.035;
-  const blur = reducedMotion ? 0 : (1 - t) * 7;
-
   const galStyle: CSSProperties = {
     opacity: t,
-    filter: blur > 0.05 ? `blur(${blur.toFixed(2)}px)` : "none",
     transformOrigin: "100% 50%",
     transform: reducedMotion
       ? "none"
       : `translate3d(-${outward}px, 0, ${f * 18}px) rotateY(${hingeDegrees}deg) scale(${scale})`,
     transition: reducedMotion
       ? "none"
-      : "opacity 980ms cubic-bezier(0.16,1,0.3,1) 80ms, transform 1280ms cubic-bezier(0.16,1,0.3,1) 80ms, filter 1100ms ease 80ms",
-    willChange: "transform, opacity, filter",
+      : "opacity 980ms cubic-bezier(0.16,1,0.3,1) 80ms, transform 1280ms cubic-bezier(0.16,1,0.3,1) 80ms",
+    willChange: "transform, opacity",
     backfaceVisibility: "hidden",
   };
 
   const foldStyle: CSSProperties = {
     opacity: t,
-    filter: blur > 0.05 ? `blur(${blur.toFixed(2)}px)` : "none",
     transformOrigin: "0% 50%",
     transform: reducedMotion
       ? "none"
       : `translate3d(${outward}px, 0, ${f * 18}px) rotateY(-${hingeDegrees}deg) scale(${scale})`,
     transition: reducedMotion
       ? "none"
-      : "opacity 1040ms cubic-bezier(0.16,1,0.3,1) 145ms, transform 1320ms cubic-bezier(0.16,1,0.3,1) 145ms, filter 1150ms ease 145ms",
-    willChange: "transform, opacity, filter",
+      : "opacity 1040ms cubic-bezier(0.16,1,0.3,1) 145ms, transform 1320ms cubic-bezier(0.16,1,0.3,1) 145ms",
+    willChange: "transform, opacity",
     backfaceVisibility: "hidden",
   };
 
