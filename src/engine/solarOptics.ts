@@ -7,11 +7,8 @@ import {
   RenderPass,
 } from "postprocessing";
 
-const SOURCE_NDC_Y = 0.38;
 const SOURCE_DEPTH = 0.993;
-const OCCLUDER_DEPTH = 0.986;
-const RIM_DEPTH = 0.985;
-const OCCLUDER_RADIUS_NDC = 0.33;
+const HALO_DEPTH = 0.994;
 
 interface SolarOpticsUpdate {
   active: boolean;
@@ -187,55 +184,76 @@ export function createSolarOptics(
   const ghostTexture = makeHexGhostTexture();
   const streakTexture = makeAnamorphicTexture();
 
-  const sourceMaterial = new THREE.MeshBasicMaterial({
-    map: glowTexture,
-    color: 0xffe5c1,
+  // A genuinely three-dimensional photosphere, not a flat screen-space disc.
+  // The HTML/SVG wordmark is composited above this scene and therefore masks
+  // the part of the sphere that sits behind the D glyph.
+  const sourceMaterial = new THREE.ShaderMaterial({
+    uniforms: {
+      uOpacity: { value: 0.78 },
+      uPolarity: { value: 0 },
+    },
+    vertexShader: `
+      varying vec3 vNormalView;
+      varying vec3 vPositionLocal;
+      void main() {
+        vNormalView = normalize(normalMatrix * normal);
+        vPositionLocal = position;
+        gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+      }
+    `,
+    fragmentShader: `
+      uniform float uOpacity;
+      uniform float uPolarity;
+      varying vec3 vNormalView;
+      varying vec3 vPositionLocal;
+      void main() {
+        float facing = max(dot(normalize(vNormalView), vec3(0.0, 0.0, 1.0)), 0.0);
+        float limb = pow(1.0 - facing, 1.35);
+        float granulation = sin(vPositionLocal.x * 38.0 + sin(vPositionLocal.y * 31.0))
+          * sin(vPositionLocal.z * 42.0);
+        vec3 warm = vec3(1.0, 0.48, 0.20);
+        vec3 core = vec3(1.0, 0.82, 0.58);
+        vec3 pale = vec3(1.0, 0.95, 0.82);
+        vec3 color = mix(warm, core, smoothstep(0.06, 0.84, facing));
+        color = mix(color, pale, smoothstep(0.78, 0.99, facing) * 0.28);
+        color *= 0.94 + 0.025 * granulation;
+        color = mix(color, vec3(0.91, 0.64, 0.40), uPolarity * 0.14);
+        float alpha = (0.54 + 0.32 * facing) * (1.0 - 0.16 * limb) * uOpacity;
+        gl_FragColor = vec4(color, alpha);
+      }
+    `,
     transparent: true,
-    opacity: 0.34,
     depthTest: true,
     depthWrite: false,
     blending: THREE.AdditiveBlending,
     toneMapped: false,
   });
-  const source = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), sourceMaterial);
+  const source = new THREE.Mesh(
+    new THREE.SphereGeometry(1, 64, 48),
+    sourceMaterial,
+  );
   source.visible = false;
   source.frustumCulled = false;
+  source.renderOrder = 2;
   scene.add(source);
 
-  // This disc contributes depth but no color. It hides most of the solar disc,
-  // leaving a narrow crescent that the GodRays pass can scatter across the scene.
-  const occluderMaterial = new THREE.MeshBasicMaterial({
-    colorWrite: false,
-    depthTest: true,
-    depthWrite: true,
-    side: THREE.DoubleSide,
-    toneMapped: false,
-  });
-  const occluder = new THREE.Mesh(new THREE.CircleGeometry(1, 96), occluderMaterial);
-  occluder.visible = false;
-  occluder.frustumCulled = false;
-  scene.add(occluder);
-
-  const rimPoints: THREE.Vector3[] = [];
-  for (let i = 0; i <= 72; i += 1) {
-    const angle = -1.18 + (2.36 * i) / 72;
-    rimPoints.push(new THREE.Vector3(Math.cos(angle), Math.sin(angle), 0));
-  }
-  const rimCurve = new THREE.CatmullRomCurve3(rimPoints);
-  const rimGeometry = new THREE.TubeGeometry(rimCurve, 72, 0.005, 6, false);
-  const rimMaterial = new THREE.MeshBasicMaterial({
-    color: 0xffdfb5,
+  // Soft corona around the photosphere. It remains restrained and local;
+  // there is deliberately no global bloom pass.
+  const haloMaterial = new THREE.MeshBasicMaterial({
+    map: glowTexture,
+    color: 0xffd7ad,
     transparent: true,
-    opacity: 0.34,
+    opacity: 0.12,
     depthTest: true,
     depthWrite: false,
     blending: THREE.AdditiveBlending,
     toneMapped: false,
   });
-  const rim = new THREE.Mesh(rimGeometry, rimMaterial);
-  rim.visible = false;
-  rim.frustumCulled = false;
-  scene.add(rim);
+  const halo = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), haloMaterial);
+  halo.visible = false;
+  halo.frustumCulled = false;
+  halo.renderOrder = 1;
+  scene.add(halo);
 
   const ghosts = [
     { axis: 0.32, size: 0.044, opacity: 0.075, tint: 0xe9e0cf, rotation: 0.12 },
@@ -306,7 +324,6 @@ export function createSolarOptics(
   composer.addPass(godRaysPass);
 
   const sourceNdc = new THREE.Vector2();
-  const occluderNdc = new THREE.Vector2();
 
   const update = ({
     active,
@@ -319,8 +336,7 @@ export function createSolarOptics(
     godRaysPass.enabled = active;
 
     source.visible = active;
-    occluder.visible = active;
-    rim.visible = active;
+    halo.visible = active;
     streak.visible = active;
     ghostSprites.forEach((sprite) => {
       sprite.visible = active;
@@ -328,15 +344,26 @@ export function createSolarOptics(
 
     if (!active) return;
 
-    // Keep screen-space optics locked to the camera's current scroll/orbit pose.
+    // Resolve the actual hero wordmark bounds every frame so the source follows
+    // its responsive layout, entrance and scroll-linked position.
     activeCamera.updateMatrixWorld(true);
+    const wordmark = document.querySelector<HTMLElement>("[data-galfold-wordmark]");
+    const wordmarkRect = wordmark?.getBoundingClientRect();
+    const hasWordmarkRect = !!wordmarkRect && wordmarkRect.width > 0 && wordmarkRect.height > 0;
 
-    // Mirrors the responsive 88vw / 790px wordmark width in ApertureHero.
-    // The light source sits just beyond the wordmark's lower-right edge.
-    const sourceX = Math.min(0.88, 790 / Math.max(1, width));
-    const sourceY = height < 620 ? 0.34 : SOURCE_NDC_Y;
-    sourceNdc.set(sourceX, sourceY);
-    occluderNdc.set(sourceX - 0.34, sourceY - 0.012);
+    // The final 2.5% of the mark is the outer bowl of the D. Place the centre
+    // slightly inside that contour: the right-hand portion of the photosphere
+    // then emerges beyond the glyph while the SVG itself hides the rear portion.
+    const anchorX = hasWordmarkRect
+      ? wordmarkRect!.left + wordmarkRect!.width * 0.982
+      : width * 0.88;
+    const anchorY = hasWordmarkRect
+      ? wordmarkRect!.top + wordmarkRect!.height * 0.5
+      : height * 0.5;
+    sourceNdc.set(
+      (anchorX / Math.max(1, width)) * 2 - 1,
+      1 - (anchorY / Math.max(1, height)) * 2,
+    );
 
     const sourcePoint = ndcPoint(
       activeCamera,
@@ -344,62 +371,38 @@ export function createSolarOptics(
       sourceNdc.y,
       SOURCE_DEPTH,
     );
-    const occluderPoint = ndcPoint(
+    const haloPoint = ndcPoint(
       activeCamera,
-      occluderNdc.x,
-      occluderNdc.y,
-      OCCLUDER_DEPTH,
+      sourceNdc.x,
+      sourceNdc.y,
+      HALO_DEPTH,
     );
-    const rimPoint = ndcPoint(
-      activeCamera,
-      occluderNdc.x,
-      occluderNdc.y,
-      RIM_DEPTH,
-    );
-
+    const sourceRadiusNdc = hasWordmarkRect
+      ? Math.max(0.042, Math.min(0.072, (wordmarkRect!.height / Math.max(1, height)) * 0.34))
+      : 0.052;
     const sourceRadius = worldRadiusFromNdc(
       activeCamera,
       sourceNdc.x,
       sourceNdc.y,
       SOURCE_DEPTH,
-      0.018,
-    );
-    const occluderRadius = worldRadiusFromNdc(
-      activeCamera,
-      occluderNdc.x,
-      occluderNdc.y,
-      OCCLUDER_DEPTH,
-      OCCLUDER_RADIUS_NDC,
-    );
-    const rimRadius = worldRadiusFromNdc(
-      activeCamera,
-      occluderNdc.x,
-      occluderNdc.y,
-      RIM_DEPTH,
-      OCCLUDER_RADIUS_NDC,
+      sourceRadiusNdc,
     );
 
     source.position.copy(sourcePoint);
     source.quaternion.copy(activeCamera.quaternion);
-    source.scale.set(sourceRadius * 2, sourceRadius * 2, 1);
+    source.scale.setScalar(sourceRadius);
 
-    occluder.position.copy(occluderPoint);
-    occluder.quaternion.copy(activeCamera.quaternion);
-    occluder.scale.setScalar(occluderRadius);
-
-    rim.position.copy(rimPoint);
-    rim.quaternion.copy(activeCamera.quaternion);
-    rim.scale.setScalar(rimRadius);
+    halo.position.copy(haloPoint);
+    halo.quaternion.copy(activeCamera.quaternion);
+    halo.scale.set(sourceRadius * 3.8, sourceRadius * 3.8, 1);
 
     const ghostOpacityScale = (0.56 + fold * 0.44) * (polarity > 0.5 ? 0.52 : 1);
-    const viewHeight = sourceRadius / 0.022;
-    const aspect = width / Math.max(1, height);
-    const flareAngle = Math.atan2(sourceY * height, sourceX * width);
+    const flareAngle = Math.atan2(-sourceNdc.y, sourceNdc.x);
 
-    streak.position.copy(sourcePoint);
+    streak.position.copy(haloPoint);
     streak.quaternion.copy(activeCamera.quaternion);
     streak.rotateZ(flareAngle);
-    streak.scale.set(viewHeight * aspect * 0.42, viewHeight * 0.012, 1);
+    streak.scale.set(sourceRadius * 6.2, sourceRadius * 0.16, 1);
     streakMaterial.opacity = (0.065 + fold * 0.035) * (polarity > 0.5 ? 0.6 : 1);
 
     ghosts.forEach((ghost, index) => {
@@ -419,9 +422,9 @@ export function createSolarOptics(
       sprite.material.opacity = ghost.opacity * ghostOpacityScale;
     });
 
-    sourceMaterial.opacity = 0.3 + fold * 0.1;
-    sourceMaterial.color.set(polarity > 0.5 ? 0xffd9ad : 0xffedda);
-    rimMaterial.opacity = (0.11 + fold * 0.055) * (polarity > 0.5 ? 0.45 : 1);
+    sourceMaterial.uniforms.uOpacity.value = 0.74 + fold * 0.1;
+    sourceMaterial.uniforms.uPolarity.value = polarity;
+    haloMaterial.opacity = (0.105 + fold * 0.035) * (polarity > 0.5 ? 0.72 : 1);
     godRays.godRaysMaterial.exposure = 0.024 + fold * 0.014;
     godRays.godRaysMaterial.weight = 0.014 + fold * 0.009;
   };
@@ -436,13 +439,11 @@ export function createSolarOptics(
     },
     dispose() {
       composer.dispose();
-      scene.remove(source, occluder, rim, streak, ...ghostSprites);
+      scene.remove(source, halo, streak, ...ghostSprites);
       source.geometry.dispose();
       sourceMaterial.dispose();
-      occluder.geometry.dispose();
-      occluderMaterial.dispose();
-      rimGeometry.dispose();
-      rimMaterial.dispose();
+      halo.geometry.dispose();
+      haloMaterial.dispose();
       streak.geometry.dispose();
       streakMaterial.dispose();
       ghostSprites.forEach((sprite) => sprite.material.dispose());
