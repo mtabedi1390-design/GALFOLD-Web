@@ -208,6 +208,8 @@ export function GalaxyStage({
       140
     );
 
+    const solarOptics = createSolarOptics(renderer, scene, camera, isMobile);
+
     // Cache of generated morphologies (lazy)
     const cache = new Map<MorphologyId, GalaxyBuffers>();
     const getBuffers = (id: MorphologyId): GalaxyBuffers => {
@@ -433,8 +435,6 @@ export function GalaxyStage({
     const bgStars = new THREE.Points(bgGeo, bgMat);
     scene.add(bgStars);
 
-    const solarOptics = createSolarOptics(renderer, scene, camera, isMobile);
-
     // ── Live damped state ──
     let currentMorphId: MorphologyId = initial.id;
     let morphProgress = 1;
@@ -472,6 +472,7 @@ export function GalaxyStage({
       const nextDpr = Math.min(window.devicePixelRatio || 1, 2);
       renderer.setPixelRatio(nextDpr);
       renderer.setSize(w, h);
+      solarOptics.setSize(w, h);
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
       starMat.uniforms.uPixelRatio.value = nextDpr;
