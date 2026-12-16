@@ -201,6 +201,7 @@ export function App() {
           showRays: true,
           showGhost: true,
           showFrame: true,
+          solarFlare: true,
           sliceActive: false,
           sliceZ: 0,
           azimuth: heroFold * 1.05,
