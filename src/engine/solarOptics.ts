@@ -303,11 +303,16 @@ export function createSolarOptics(
   });
   const bloomPass = new EffectPass(camera, bloom);
 
+  const supportsHalfFloat =
+    renderer.capabilities.isWebGL2 &&
+    renderer.extensions.has("EXT_color_buffer_float");
   const composer = new EffectComposer(renderer, {
     depthBuffer: true,
     stencilBuffer: false,
     multisampling: isMobile ? 0 : 2,
-    frameBufferType: THREE.HalfFloatType,
+    frameBufferType: supportsHalfFloat
+      ? THREE.HalfFloatType
+      : THREE.UnsignedByteType,
   });
   composer.addPass(new RenderPass(scene, camera));
   composer.addPass(godRaysPass);
@@ -315,7 +320,6 @@ export function createSolarOptics(
 
   const sourceNdc = new THREE.Vector2();
   const occluderNdc = new THREE.Vector2();
-  const axisAngle = { value: 0 };
 
   const update = ({
     active,
@@ -337,6 +341,9 @@ export function createSolarOptics(
     });
 
     if (!active) return;
+
+    // Keep screen-space optics locked to the camera's current scroll/orbit pose.
+    activeCamera.updateMatrixWorld(true);
 
     // Mirrors the responsive 88vw / 790px wordmark width in ApertureHero.
     // The light source sits just beyond the wordmark's lower-right edge.
@@ -402,7 +409,6 @@ export function createSolarOptics(
     const viewHeight = sourceRadius / 0.022;
     const aspect = width / Math.max(1, height);
     const flareAngle = Math.atan2(sourceY * height, sourceX * width);
-    axisAngle.value = flareAngle;
 
     streak.position.copy(sourcePoint);
     streak.quaternion.copy(activeCamera.quaternion);
