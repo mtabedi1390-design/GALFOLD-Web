@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 import type { MorphologyId } from "../data/galfold";
 import { generateGalaxyBuffers, type GalaxyBuffers } from "../engine/galaxyGenerator";
+import { createSolarOptics } from "../engine/solarOptics";
 import {
   GHOST_FRAGMENT,
   GHOST_VERTEX,
@@ -28,6 +29,8 @@ export interface StageTarget {
   /** Normalized vertical screen shift (-0.5..0.5). Positive moves galaxy down. */
   shiftY: number;
   opacity: number;
+  /** Enable the solar lens-flare pipeline only during the opening hero. */
+  solarFlare?: boolean;
 }
 
 interface GalaxyStageProps {
@@ -430,6 +433,8 @@ export function GalaxyStage({
     const bgStars = new THREE.Points(bgGeo, bgMat);
     scene.add(bgStars);
 
+    const solarOptics = createSolarOptics(renderer, scene, camera, isMobile);
+
     // ── Live damped state ──
     let currentMorphId: MorphologyId = initial.id;
     let morphProgress = 1;
@@ -643,7 +648,23 @@ export function GalaxyStage({
         camera.clearViewOffset();
       }
 
-      renderer.render(scene, camera);
+      const solarActive = tgt.solarFlare === true;
+      solarOptics.update({
+        active: solarActive,
+        fold: cur.fold,
+        polarity: cur.polarity,
+        camera,
+        width: w,
+        height: h,
+      });
+
+      if (solarActive) {
+        solarOptics.render(dt);
+      } else {
+        renderer.setRenderTarget(null);
+        renderer.clear(true, true, true);
+        renderer.render(scene, camera);
+      }
     };
 
     rafId = requestAnimationFrame(animate);
@@ -668,6 +689,7 @@ export function GalaxyStage({
       sliceMat.dispose();
       bgGeo.dispose();
       bgMat.dispose();
+      solarOptics.dispose();
       renderer.dispose();
       if (renderer.domElement.parentNode === container) {
         container.removeChild(renderer.domElement);
