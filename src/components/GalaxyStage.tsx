@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 import type { MorphologyId } from "../data/galfold";
 import { generateGalaxyBuffers, type GalaxyBuffers } from "../engine/galaxyGenerator";
-import { createSolarOptics } from "../engine/solarOptics";
 import {
   GHOST_FRAGMENT,
   GHOST_VERTEX,
@@ -29,8 +28,6 @@ export interface StageTarget {
   /** Normalized vertical screen shift (-0.5..0.5). Positive moves galaxy down. */
   shiftY: number;
   opacity: number;
-  /** Enable the solar lens-flare pipeline only during the opening hero. */
-  solarFlare?: boolean;
 }
 
 interface GalaxyStageProps {
@@ -207,8 +204,6 @@ export function GalaxyStage({
       0.2,
       140
     );
-
-    const solarOptics = createSolarOptics(renderer, scene, camera, isMobile);
 
     // Cache of generated morphologies (lazy)
     const cache = new Map<MorphologyId, GalaxyBuffers>();
@@ -472,7 +467,6 @@ export function GalaxyStage({
       const nextDpr = Math.min(window.devicePixelRatio || 1, 2);
       renderer.setPixelRatio(nextDpr);
       renderer.setSize(w, h);
-      solarOptics.setSize(w, h);
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
       starMat.uniforms.uPixelRatio.value = nextDpr;
@@ -649,23 +643,9 @@ export function GalaxyStage({
         camera.clearViewOffset();
       }
 
-      const solarActive = tgt.solarFlare === true;
-      solarOptics.update({
-        active: solarActive,
-        fold: cur.fold,
-        polarity: cur.polarity,
-        camera,
-        width: w,
-        height: h,
-      });
-
-      if (solarActive) {
-        solarOptics.render(dt);
-      } else {
-        renderer.setRenderTarget(null);
-        renderer.clear(true, true, true);
-        renderer.render(scene, camera);
-      }
+      renderer.setRenderTarget(null);
+      renderer.clear(true, true, true);
+      renderer.render(scene, camera);
     };
 
     rafId = requestAnimationFrame(animate);
@@ -690,7 +670,6 @@ export function GalaxyStage({
       sliceMat.dispose();
       bgGeo.dispose();
       bgMat.dispose();
-      solarOptics.dispose();
       renderer.dispose();
       if (renderer.domElement.parentNode === container) {
         container.removeChild(renderer.domElement);
